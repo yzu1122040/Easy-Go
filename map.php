@@ -35,11 +35,11 @@
 
         map.on('load', () => {
             map.getStyle().layers.forEach((layer) => {
-  // 隱藏 symbol 類別（大多是地名、商店 icon）
-  if (layer.type === 'symbol' && layer.id !== 'real-icons') {
-    map.setLayoutProperty(layer.id, 'visibility', 'none');
-  }
-});
+                // 隱藏 symbol 類別（大多是地名、商店 icon）
+                if (layer.type === 'symbol' && layer.id !== 'real-icons') {
+                    map.setLayoutProperty(layer.id, 'visibility', 'none');
+                }
+            });
 
             const icons = ['restaurant', 'shop', 'pharmacy', 'parking'];
             let loadedImages = 0;
@@ -52,71 +52,70 @@
                             const allowedIcons = ['restaurant', 'shop', 'pharmacy', 'parking'];
 
                             data.features = data.features.map(f => {
-                                const t = f.properties || {};
-                                const icon =
-                                    ["restaurant", "fast_food", "cafe", "food_court"].includes(t.amenity) ? "restaurant" :
+                                    const t = f.properties || {};
+                                    const icon = ["restaurant", "fast_food", "cafe", "food_court"].includes(t.amenity) ? "restaurant" :
                                         (t.amenity === "pharmacy" || t.shop === "chemist") ? "pharmacy" :
-                                            (t.shop) ? "shop" :
-                                                (["parking", "parking_entrance"].includes(t.amenity)) ? "parking" :
-                                                    null;
+                                        (t.shop) ? "shop" :
+                                        (["parking", "parking_entrance"].includes(t.amenity)) ? "parking" :
+                                        null;
 
-                                return {
-                                    ...f,
-                                    properties: {
-                                        ...t,
-                                        icon,
-                                        name: t.name || "未命名",
-                                        category: t.amenity || t.shop || "未知"
-                                    }
-                                };
-                            })
-                                .filter(f => allowedIcons.includes(f.properties.icon));  // ✅ 這行加強限制只留下那四類
+                                    return {
+                                        ...f,
+                                        properties: {
+                                            ...t,
+                                            icon,
+                                            name: t.name || "未命名",
+                                            category: t.amenity || t.shop || "未知"
+                                        }
+                                    };
+                                })
+                                .filter(f => allowedIcons.includes(f.properties.icon)); // ✅ 這行加強限制只留下那四類
 
 
-                                map.addSource('real-points', {
-  type: 'geojson',
-  data,
-  cluster: true,
-  clusterRadius: 13
-});
+                            map.addSource('real-points', {
+                                type: 'geojson',
+                                data,
+                                cluster: true,
+                                clusterRadius: 13
+                            });
 
 
                             // 👇 加入灰底背景圈圈
                             // 底色：可程式控制顏色
-                         // icon 背景
-map.addLayer({
-  id: 'icon-bg',
-  type: 'circle',
-  source: 'real-points',
-  filter: ['!', ['has', 'point_count']], // ✅ 只顯示非 cluster 的點
-  paint: {
-    'circle-radius': 16,
-    'circle-color': [
-      'match',
-      ['get', 'icon'],
-      'restaurant', '#708090',
-      'shop', '#708090',
-      'pharmacy', '#708090',
-      'parking', '#708090',
-      '#cccccc'
-    ],
-    'circle-opacity': 1
-  }
-});
+                            // icon 背景
+                            map.addLayer({
+                                id: 'icon-bg',
+                                type: 'circle',
+                                source: 'real-points',
+                                filter: ['!', ['has', 'point_count']], // ✅ 只顯示非 cluster 的點
+                                paint: {
+                                    'circle-radius': 16,
+                                    'circle-color': [
+                                        'match',
+                                        ['get', 'icon'],
+                                        'restaurant', '#708090',
+                                        'shop', '#708090',
+                                        'pharmacy', '#708090',
+                                        'parking', '#708090',
+                                        '#cccccc'
+                                    ],
+                                    'circle-opacity': 1
+                                }
+                            });
 
-// icon
-map.addLayer({
-  id: 'real-icons',
-  type: 'symbol',
-  source: 'real-points',
-  filter: ['!', ['has', 'point_count']], // ✅ 只顯示非 cluster 的點
-  layout: {
-    'icon-image': ['get', 'icon'],
-    'icon-size': 0.04,
-    'icon-allow-overlap': true,
-    'icon-ignore-placement': true
-  }
-});
+                            // icon
+                            map.addLayer({
+                                id: 'real-icons',
+                                type: 'symbol',
+                                source: 'real-points',
+                                filter: ['!', ['has', 'point_count']], // ✅ 只顯示非 cluster 的點
+                                layout: {
+                                    'icon-image': ['get', 'icon'],
+                                    'icon-size': 0.04,
+                                    'icon-allow-overlap': true,
+                                    'icon-ignore-placement': true
+                                }
+                            });
 
 
 
@@ -127,13 +126,13 @@ map.addLayer({
                                 .forEach(layer => console.log(layer.id));
 
 
-                                map.on('click', 'icon-background-dots', (e) => {
-  const p = e.features[0].properties;
-  new mapboxgl.Popup()
-    .setLngLat(e.lngLat)
-    .setHTML(`<strong>${p.name}</strong><br>類別：${p.category}`)
-    .addTo(map);
-});
+                            map.on('click', 'icon-background-dots', (e) => {
+                                const p = e.features[0].properties;
+                                new mapboxgl.Popup()
+                                    .setLngLat(e.lngLat)
+                                    .setHTML(`<strong>${p.name}</strong><br>類別：${p.category}`)
+                                    .addTo(map);
+                            });
 
                         });
                 }
