@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #efefef;
+            overflow-x: hidden;
+        }
+
+        /* 頂部 header 固定 + 內容可縮放 */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            z-index: 2;
+        }
+
+        .container {
+            background-color: white;
+            width: 100%;
+            height: 12vh;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            z-index: 3;
+            padding: 3vh;
+        }
+
+        .container img {
+            width: 20vw;
+            /* 根據螢幕寬度調整大小 */
+            max-width: 200px;
+            /* 限制最大寬度，避免太大 */
+            height: auto;
+            object-fit: contain;
+        }
+
+        .slogan {
+            color: #678d87;
+            margin-right: 20vh;
+        }
+
+        .main-content {
+            padding-top: 12vh;
+            /* 同 header 高度 */
+        }
+
+        .photo-text-block {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 3vh 10vh;
+            gap: 30vh;
+        }
+
+        .photo1,
+        .photo2 {
+            width: 30%;
+            height: auto;
+        }
+
+        .photo1-content,
+        .photo2-content {
+            width: 40%;
+            max-width: 600px;
+            /* 最大寬度，避免太長 */
+            height: auto;
+            /* 高度依內容自動調整 */
+            max-height: 300px;
+            /* 如果你要限制最大高度 */
+            font-size: 1.2rem;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .contact {
+            display: flex;
+            align-items: center;
+            justify-content: right;
+            text-align: right;
+            margin: 5vh 18vh;
+            color: #898989;
+        }
+
+        .logo-container {
+            position: fixed;
+            bottom: 0;
+            background-color: #7e9c97;
+            width: 100%;
+            height: 12vh;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .logo-container img {
+            width: 8%;
+            height: auto;
+        }
+
+        .searchPageBtn,
+        .mapPageBtn,
+        .feedbackPageBtn,
+        .introPageBtn {
+            background-color: #7e9c97;
+            border: none;
+        }
+
+        .searchPageBtn img,
+        .mapPageBtn img,
+        .feedbackPageBtn img,
+        .introPageBtn img {
+            width: 30%;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <img src="./photo/Easy Go(小).png">
+            <h4 class="slogan">無障礙生活，從 Easy go 開始 !</h4>
+        </div>
+    </header>
+    <div class="main-content">
+        <div class="photo-text-block">
+            <img src="./photo/aboutus1.JPG" class="photo1">
+            <h3 class="photo1-content">
+                目前政府在無障礙設施上仍存在資訊不透明、設施不足等問題，因此 EasyGo 打造專屬無障礙族群的資訊平台，幫助他們輕鬆找到友善設施，提升生活便利與自由度。
+            </h3>
+        </div>
+        <div class="photo-text-block">
+            <h3 class="photo1-content">
+                讓有需要無障礙設施的民眾方便查詢，幫助行動不便者等的家庭可以快速找到斜坡、車位、無障礙廁所等設施。並且可以透過回報機制，提高更多設施所在的位置，讓需要都能夠輕鬆出行。
+            </h3>
+            <img src="./photo/aboutus2.JPG" class="photo2">
+        </div>
+        <h4 class="contact">
+            聯絡電話：03-4638800<br>電子信箱：sxxxxxxx@yzu.tyc.edu.tw
+        </h4>
+    </div>
+    <div class="logo-container">
+        <button class="searchPageBtn">
+            <img src="./photo/1.png">
+        </button>
+        <button class="mapPageBtn">
+            <img src="./photo/2.png">
+        </button>
+        <button class="feedbackPageBtn">
+            <img src="./photo/3.png">
+        </button>
+        <button class="introPageBtn" onclick="location.href='aboutus.html'">
+            <img src="./photo/4.png">
+        </button>
+    </div>
+</body>
+
+</html>

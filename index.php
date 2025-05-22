@@ -38,32 +38,26 @@
       z-index: 2;
     }
 
-    /* 響應式縮放 */
-    @media (max-width: 768px) {
-      .content {
-        transform: scale(0.85);
-      }
-    }
-
-    @media (max-width: 480px) {
-      .content {
-        transform: scale(0.7);
-      }
-    }
-
     .search-container {
       background-color: white;
       width: 100%;
       height: 12vh;
       display: flex;
+      justify-content: space-between;
       align-items: center;
       position: fixed;
       top: 0;
       z-index: 3;
-      gap: 60px 30px;
+      padding: 3vh;
     }
 
-    .search-container img {
+    .search-container-left {
+      display: flex;
+      align-items: center;
+      gap: 18vh;
+    }
+
+    .search-container-left img {
       width: 20vw;
       /* 根據螢幕寬度調整大小 */
       max-width: 200px;
@@ -101,6 +95,7 @@
     }
 
     .settingBtn {
+      margin-left: 3vh;
       background-color: white;
       border: none;
     }
@@ -110,27 +105,10 @@
       width: auto;
     }
 
+
     .slogan {
       color: #678d87;
-    }
-
-    .introBtn {
-      color: #678d87;
-      background-color: white;
-      border: none;
-    }
-
-    .logo {
-      width: 200px;
-      max-width: 80vw;
-      height: auto;
-    }
-
-    h2 {
-      color: #1d5f70;
-      text-align: center;
-      font-size: clamp(1.2rem, 2.5vw, 2rem);
-      margin-top: 1vh;
+      margin-right: 15vh;
     }
 
     /* 底部固定 logo bar */
@@ -150,6 +128,22 @@
       width: 8%;
       height: auto;
     }
+
+    .searchPageBtn,
+    .mapPageBtn,
+    .feedbackPageBtn,
+    .introPageBtn {
+      background-color: #7e9c97;
+      border: none;
+    }
+
+    .searchPageBtn img,
+    .mapPageBtn img,
+    .feedbackPageBtn img,
+    .introPageBtn img {
+      width: 30%;
+      height: auto;
+    }
   </style>
 </head>
 
@@ -157,22 +151,36 @@
   <div id="map"></div>
   <header>
     <div class="search-container">
-      <img src="./photo/Easy Go(小).png" style="margin-left: 3vh;">
-      <div class="search-box">
-        <input type="text" class="search-input" placeholder="搜尋地點或地址" />
-        <button class="searchBtn">
-          <img src="./icon/search.png">
-        </button>
+      <div class="search-container-left">
+        <img src="./photo/Easy Go(小).png">
+        <div class="search-box">
+          <input type="text" class="search-input" placeholder="搜尋地點或地址" />
+          <button class="searchBtn">
+            <img src="./icon/search.png">
+          </button>
+          <button class="settingBtn">
+            <img src="./icon/settingbar.png">
+          </button>
+        </div>
       </div>
-      <button class="settingBtn">
-        <img src="./icon/settingbar.png">
-      </button>
       <h4 class="slogan">無障礙生活，從 Easy go 開始 !</h4>
-      <button class="introBtn">About us</button>
     </div>
   </header>
 
-
+  <div class="logo-container">
+    <button class="searchPageBtn">
+      <img src="./photo/1.png">
+    </button>
+    <button class="mapPageBtn">
+      <img src="./photo/2.png">
+    </button>
+    <button class="feedbackPageBtn">
+      <img src="./photo/3.png">
+    </button>
+    <button class="introPageBtn" onclick="location.href='aboutus.html'">
+      <img src="./photo/4.png">
+    </button>
+  </div>
 
   <script>
     mapboxgl.accessToken = 'pk.eyJ1IjoiMTEyMjA0MCIsImEiOiJjbWFtZmoyeTgwaW1xMnJxMDN5YnF6eGF5In0.sK3KTVE8nALKDgWbZJ5Alg';
@@ -277,11 +285,27 @@
                 .forEach(layer => console.log(layer.id));
 
 
-              map.on('click', 'icon-background-dots', (e) => {
+              map.on('click', 'real-icons', (e) => {
                 const p = e.features[0].properties;
-                new mapboxgl.Popup()
+
+                new mapboxgl.Popup({maxWidth: '400px', maxHeight: '300px'})
                   .setLngLat(e.lngLat)
-                  .setHTML(`<strong>${p.name}</strong><br>類別：${p.category}`)
+                  .setHTML(`
+      <div style="width: 400px; height: 300px">
+        <h3 style="color: #1a8f76; margin-bottom: 5px;">${p.name}</h3>
+        <p><strong>類別：</strong>${p.category}</p>
+        <div style="display: flex; gap: 8px; margin: 10px 0;">
+          <img src="search-icon/29.png" width="20" />
+          <img src="search-icon/30.png" width="20" />
+        </div>
+        <h4>評論：</h4>
+        <ul style="padding-left: 20px;">
+          <li>匿名1：出入方便</li>
+          <li>匿名2：尚可</li>
+        </ul>
+        <button style="margin-top: 10px; background-color: #f77d4f; color: white; border: none; padding: 5px 10px; border-radius: 5px;">新增回饋</button>
+      </div>
+    `)
                   .addTo(map);
               });
 
@@ -305,13 +329,6 @@
       });
     });
   </script>
-
-  <div class="logo-container">
-    <img src="./photo/1.png">
-    <img src="./photo/2.png">
-    <img src="./photo/3.png">
-    <img src="./photo/4.png">
-  </div>
 
 </body>
 
