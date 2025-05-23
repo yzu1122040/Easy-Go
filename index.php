@@ -111,17 +111,38 @@
       margin-right: 15vh;
     }
 
-    /* 底部固定 logo bar */
     .logo-container {
       position: fixed;
       bottom: 0;
       background-color: #7e9c97;
-      width: 100vw;
+      width: 100%;
       height: 12vh;
       display: flex;
       justify-content: space-around;
       align-items: center;
       z-index: 2;
+    }
+
+    .logo-container button {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-container button::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .logo-container button.active::after {
+      opacity: 1;
     }
 
     .logo-container img {
@@ -131,7 +152,7 @@
 
     .searchPageBtn,
     .mapPageBtn,
-    .feedbackPageBtn,
+    .reportPageBtn,
     .introPageBtn {
       background-color: #7e9c97;
       border: none;
@@ -139,7 +160,7 @@
 
     .searchPageBtn img,
     .mapPageBtn img,
-    .feedbackPageBtn img,
+    .reportPageBtn img,
     .introPageBtn img {
       width: 30%;
       height: auto;
@@ -152,7 +173,9 @@
   <header>
     <div class="search-container">
       <div class="search-container-left">
-        <img src="./photo/Easy Go(小).png">
+        <a href="./index.php">
+          <img src="./photo/Easy Go(小).png">
+        </a>
         <div class="search-box">
           <input type="text" class="search-input" placeholder="搜尋地點或地址" />
           <button class="searchBtn">
@@ -168,13 +191,13 @@
   </header>
 
   <div class="logo-container">
-    <button class="searchPageBtn">
+    <button class="searchPageBtn" onclick="location.href='index.php'">
       <img src="./photo/1.png">
     </button>
-    <button class="mapPageBtn">
+    <button class="mapPageBtn" onclick="location.href='map.php'">
       <img src="./photo/2.png">
     </button>
-    <button class="feedbackPageBtn">
+    <button class="reportPageBtn" onclick="location.href='report.php'">
       <img src="./photo/3.png">
     </button>
     <button class="introPageBtn" onclick="location.href='aboutus.html'">
@@ -183,6 +206,21 @@
   </div>
 
   <script>
+    document.querySelectorAll('.logo-container button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        // 移除其他按鈕的 active 類
+        document.querySelectorAll('.logo-container button').forEach(b => b.classList.remove('active'));
+
+        // 加入 active 類
+        btn.classList.add('active');
+
+        // 可選：延遲移除 active 效果
+        setTimeout(() => {
+          btn.classList.remove('active');
+        }, 300);
+      });
+    });
+
     mapboxgl.accessToken = 'pk.eyJ1IjoiMTEyMjA0MCIsImEiOiJjbWFtZmoyeTgwaW1xMnJxMDN5YnF6eGF5In0.sK3KTVE8nALKDgWbZJ5Alg';
 
     const map = new mapboxgl.Map({
@@ -288,23 +326,159 @@
               map.on('click', 'real-icons', (e) => {
                 const p = e.features[0].properties;
 
-                new mapboxgl.Popup({maxWidth: '400px', maxHeight: '300px'})
+                new mapboxgl.Popup({
+                    maxWidth: '720px'
+                  })
                   .setLngLat(e.lngLat)
                   .setHTML(`
-      <div style="width: 400px; height: 300px">
-        <h3 style="color: #1a8f76; margin-bottom: 5px;">${p.name}</h3>
-        <p><strong>類別：</strong>${p.category}</p>
-        <div style="display: flex; gap: 8px; margin: 10px 0;">
-          <img src="search-icon/29.png" width="20" />
-          <img src="search-icon/30.png" width="20" />
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loading page</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+            
+        .container {
+            max-width: 700px;
+            max-height: 700px;
+            overflow-y: auto;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .information {
+            display: flex;
+            align-items: baseline;
+            gap: 8vh;
+            margin: 3vh;
+        }
+
+        .title {
+            color: #1a8f76;
+            font-size: 25px;
+        }
+
+        .addr {
+            font-size: 12px;
+            color: #898989;
+        }
+
+        .buttons {
+            gap: 2vh;
+            margin: 2vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .buttons button {
+            width: 12vh;
+            height: 12vh;
+            display: flex;
+            flex-direction: column; /* 垂直排列 */
+            justify-content: center;
+            align-items: center;
+            background-color: #d9d9d9;
+            border: none;
+            border-radius: 15px;
+            padding: 5px;
+        }
+
+        .buttons img {
+            width: 70%;
+            height: auto;
+        }
+
+        .buttons .text {
+            color: #737373;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 1vh;
+        }
+
+        .comment-container {
+            margin: 2vh;
+        }
+
+        .comment {
+            color: #000000;
+            font-size: 20px;
+        }
+
+        ul {
+            margin: 2vh;
+        }
+        
+        .addBtn-container {
+            display: flex;
+            justify-content: flex-end;
+            margin: 2vh;
+        }
+        
+        .addBtn {
+            margin: 2vh; 
+            background-color: #f77d4f; 
+            color: white; 
+            border: none; 
+            padding: 5px 10px; 
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="information">
+            <h3 class="title">${p.name}</h3>
+            <span class="addr">${p.address || '無地址資訊'}</span>
         </div>
-        <h4>評論：</h4>
-        <ul style="padding-left: 20px;">
-          <li>匿名1：出入方便</li>
-          <li>匿名2：尚可</li>
-        </ul>
-        <button style="margin-top: 10px; background-color: #f77d4f; color: white; border: none; padding: 5px 10px; border-radius: 5px;">新增回饋</button>
-      </div>
+        <div class="buttons">
+            <button>
+                <img src="search-icon/29.png">
+                <div class="text">坡道</div>
+            </button>
+            <button>
+                <img src="search-icon/30.png">
+                <div class="text">自動門</div>
+            </button>
+            <button>
+                <img src="search-icon/31.png">
+                <div class="text">電梯</div>
+            </button>
+            <button>
+                <img src="search-icon/32.png">
+                <div class="text">扶手</div>
+            </button>
+            <button>
+                <img src="search-icon/33.png">
+                <div class="text">無障礙廁所</div>
+            </button>
+            <button>
+                <img src="search-icon/34.png">
+                <div class="text">無障礙停車場</div>
+            </button>
+        </div>
+        <div class="comment-container">
+            <h4 class="comment">評論：</h4>
+            <ul>
+                <li>匿名1：出入方便</li>
+                <li>匿名2：尚可</li>
+            </ul>
+          </div>
+        <div class="addBtn-container">
+            <button class="addBtn">新增回饋</button>
+        </div>
+    </div>
+</body>
+
+</html>
     `)
                   .addTo(map);
               });

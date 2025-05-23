@@ -8,22 +8,156 @@
     <script src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"></script>
     <link href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css" rel="stylesheet" />
     <style>
-        body {
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
+        }
+
+        body {
+            background-color: #efefef;
+            overflow-x: hidden;
+        }
+
+        /* 頂部 header 固定 + 內容可縮放 */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            z-index: 2;
+        }
+
+        .container {
+            background-color: white;
+            width: 100%;
+            height: 12vh;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            z-index: 3;
+            padding: 3vh;
+        }
+
+        .container img {
+            width: 20vw;
+            /* 根據螢幕寬度調整大小 */
+            max-width: 200px;
+            /* 限制最大寬度，避免太大 */
+            height: auto;
+            object-fit: contain;
+        }
+
+        .slogan {
+            color: #678d87;
+            margin-right: 20vh;
         }
 
         #map {
             width: 100vw;
             height: 100vh;
         }
+
+        .logo-container {
+            position: fixed;
+            bottom: 0;
+            background-color: #7e9c97;
+            width: 100%;
+            height: 12vh;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .logo-container button {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-container button::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+        }
+
+        .logo-container button.active::after {
+            opacity: 1;
+        }
+
+        .logo-container img {
+            width: 8%;
+            height: auto;
+        }
+
+        .searchPageBtn,
+        .mapPageBtn,
+        .reportPageBtn,
+        .introPageBtn {
+            background-color: #7e9c97;
+            border: none;
+        }
+
+        .searchPageBtn img,
+        .mapPageBtn img,
+        .reportPageBtn img,
+        .introPageBtn img {
+            width: 30%;
+            height: auto;
+        }
     </style>
 </head>
 
 <body>
     <div id="map"></div>
+    <header>
+        <div class="container">
+            <a href="./index.php">
+                <img src="./photo/Easy Go(小).png">
+            </a>
+            <h4 class="slogan">無障礙生活，從 Easy go 開始 !</h4>
+        </div>
+    </header>
+    <div class="logo-container">
+        <button class="searchPageBtn" onclick="location.href='index.php'">
+            <img src="./photo/1.png">
+        </button>
+        <button class="mapPageBtn" onclick="location.href='map.php'">
+            <img src="./photo/2.png">
+        </button>
+        <button class="reportPageBtn" onclick="location.href='report.php'">
+            <img src="./photo/3.png">
+        </button>
+        <button class="introPageBtn" onclick="location.href='aboutus.html'">
+            <img src="./photo/4.png">
+        </button>
+    </div>
 
     <script>
+        document.querySelectorAll('.logo-container button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // 移除其他按鈕的 active 類
+                document.querySelectorAll('.logo-container button').forEach(b => b.classList.remove('active'));
+
+                // 加入 active 類
+                btn.classList.add('active');
+
+                // 可選：延遲移除 active 效果
+                setTimeout(() => {
+                    btn.classList.remove('active');
+                }, 300);
+            });
+        });
+
         mapboxgl.accessToken = 'pk.eyJ1IjoiMTEyMjA0MCIsImEiOiJjbWFtZmoyeTgwaW1xMnJxMDN5YnF6eGF5In0.sK3KTVE8nALKDgWbZJ5Alg';
 
         const map = new mapboxgl.Map({
