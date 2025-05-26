@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -482,12 +481,33 @@
     `)
                   .addTo(map);
               });
+               const getQueryParam = (param) => {
+              const urlParams = new URLSearchParams(window.location.search);
+              return urlParams.get(param);
+            };
 
-            });
-        }
+            const newLat = parseFloat(getQueryParam('lat'));
+            const newLng = parseFloat(getQueryParam('lng'));
+            const newName = decodeURIComponent(getQueryParam('name') || '');
+if (!isNaN(newLat) && !isNaN(newLng)) {
+  const newMarker = new mapboxgl.Marker({ color: 'red' })
+    .setLngLat([newLng, newLat])
+    .addTo(map);
+
+  new mapboxgl.Popup()
+    .setLngLat([newLng, newLat])
+    .setHTML(`<strong>${newName}</strong><br>這是你剛新增的地點`)
+    .addTo(map);
+
+  map.flyTo({
+    center: [newLng, newLat],
+    zoom: 17
+  });
+}
+          });
       }
+    }
 
-      // 確保四個 icon 都載入成功再載入 GeoJSON
       icons.forEach(name => {
         map.loadImage(`icon/${name}.png`, (err, image) => {
           if (err) {

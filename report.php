@@ -1,6 +1,108 @@
-<?php if (isset($_GET['success']) && $_GET['success'] == 1): ?>
+<?php 
+if (isset($_GET['success']) && $_GET['success'] == 1): ?>
   <script>alert("✅ 資料已成功送出！");</script>
 <?php endif; ?>
+<?php
+$db = new PDO('sqlite:reports.db');
+$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+// 建立資料表（只建立一次）
+$db->exec("CREATE TABLE IF NOT EXISTS reports (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    address TEXT NOT NULL,
+    facilities TEXT,
+    experience TEXT,
+    media_file TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+)");
+?>
+<?php
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $address = htmlspecialchars($_POST["address"]);
+    $experience = htmlspecialchars($_POST["experience"]);
+    $facilityCodes = isset($_POST["circleChoice"]) ? explode(",", $_POST["circleChoice"]) : [];
+
+    $facilityMap = [
+        "1" => "坡道",
+        "2" => "自動門",
+        "3" => "電梯",
+        "4" => "扶手",
+        "5" => "無障礙廁所",
+        "6" => "無障礙停車場"
+    ];
+
+    $facilityNames = array_map(function ($code) use ($facilityMap) {
+        $code = trim($code);
+        return $facilityMap[$code] ?? "未知設施($code)";
+    }, $facilityCodes);
+
+    // 處理檔案上傳
+    $fileName = "";
+    $uploadedFilePath = "";
+    if (isset($_FILES["media"]) && $_FILES["media"]["error"] === 0) {
+        $uploadDir = "uploads/";
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0777, true);
+        }
+
+        $originalName = basename($_FILES["media"]["name"]);
+        $fileName = time() . "_" . preg_replace("/[^A-Za-z0-9\.\-_]/", "", $originalName);
+        $uploadedFilePath = $uploadDir . $fileName;
+
+        move_uploaded_file($_FILES["media"]["tmp_name"], $uploadedFilePath);
+    }
+
+    // ✅ 將資料寫入 SQLite
+    try {
+        $db = new PDO('sqlite:reports.db');
+        $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $db->exec("CREATE TABLE IF NOT EXISTS reports (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            address TEXT NOT NULL,
+            facilities TEXT,
+            experience TEXT,
+            media_file TEXT,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        )");
+
+        $stmt = $db->prepare("INSERT INTO reports (address, facilities, experience, media_file) VALUES (?, ?, ?, ?)");
+        $stmt->execute([
+            $address,
+            implode(",", $facilityNames),
+            $experience,
+            $fileName
+        ]);
+    } catch (PDOException $e) {
+        echo "<script>alert('❌ 資料儲存失敗：".$e->getMessage()."');</script>";
+    }
+
+    // ✅ 顯示結果
+    echo "<h3>✅ 已收到資料：</h3>";
+    echo "📍 地址：$address<br>";
+    echo "🏗️ 設施：". implode(", ", $facilityNames) . "<br>";
+    echo "💬 留言：<pre>$experience</pre><br>";
+
+    if ($uploadedFilePath !== "") {
+        $ext = strtolower(pathinfo($uploadedFilePath, PATHINFO_EXTENSION));
+        echo "📄 檔案內容預覽：<br>";
+
+        if (in_array($ext, ['jpg', 'jpeg', 'png', 'gif'])) {
+            echo "<img src='$uploadedFilePath' alt='圖片預覽' style='max-width:500px;'><br>";
+        } elseif (in_array($ext, ['mp4', 'webm'])) {
+            echo "<video controls width='500'>
+                    <source src='$uploadedFilePath' type='video/$ext'>
+                    您的瀏覽器不支援影片播放。
+                  </video><br>";
+        } elseif (in_array($ext, ['txt', 'csv', 'log'])) {
+            $content = file_get_contents($uploadedFilePath);
+            echo "<pre>" . htmlspecialchars($content) . "</pre>";
+        } else {
+            echo "<a href='$uploadedFilePath' download>📥 下載檔案</a>";
+        }
+    }
+}
+?>
+
 
 <!DOCTYPE html>
 <html>
@@ -255,7 +357,7 @@
   </header>
 
   <div class="main-content">
-    <form class="form-wrapper" action="index.php" method="post" enctype="multipart/form-data">
+    <form class="form-wrapper" action="submit.php" method="post" enctype="multipart/form-data">
       <div class="input-group">
         <input type="text" name="address" placeholder="輸入地址" required>
       </div>
@@ -376,8 +478,6 @@ document.querySelectorAll('.circle-btn').forEach(btn => {
     document.getElementById('circleChoice').value = Array.from(selectedValues).join(',');
   });
 });
-
-
   </script>
 </body>
 
