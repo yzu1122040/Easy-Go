@@ -11,7 +11,7 @@ $db->exec("CREATE TABLE IF NOT EXISTS reports (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     address TEXT NOT NULL,
     facilities TEXT,
-    experience TEXT,
+    comment TEXT,
     media_file TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 )");
@@ -19,7 +19,7 @@ $db->exec("CREATE TABLE IF NOT EXISTS reports (
 <?php
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $address = htmlspecialchars($_POST["address"]);
-    $experience = htmlspecialchars($_POST["experience"]);
+    $comment = htmlspecialchars($_POST["comment"]);
     $facilityCodes = isset($_POST["circleChoice"]) ? explode(",", $_POST["circleChoice"]) : [];
 
     $facilityMap = [
@@ -60,16 +60,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             address TEXT NOT NULL,
             facilities TEXT,
-            experience TEXT,
+            comment TEXT,
             media_file TEXT,
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP
         )");
 
-        $stmt = $db->prepare("INSERT INTO reports (address, facilities, experience, media_file) VALUES (?, ?, ?, ?)");
+        $stmt = $db->prepare("INSERT INTO reports (address, facilities, comment, media_file) VALUES (?, ?, ?, ?)");
         $stmt->execute([
             $address,
             implode(",", $facilityNames),
-            $experience,
+            $comment,
             $fileName
         ]);
     } catch (PDOException $e) {
@@ -80,7 +80,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     echo "<h3>✅ 已收到資料：</h3>";
     echo "📍 地址：$address<br>";
     echo "🏗️ 設施：". implode(", ", $facilityNames) . "<br>";
-    echo "💬 留言：<pre>$experience</pre><br>";
+    echo "💬 留言：<pre>$comment</pre><br>";
 
     if ($uploadedFilePath !== "") {
         $ext = strtolower(pathinfo($uploadedFilePath, PATHINFO_EXTENSION));
@@ -410,7 +410,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       <input type="hidden" name="circleChoice" id="circleChoice" value="">
 
       <div class="note">
-  <textarea name="experience" placeholder="與他人分享你的體驗" required></textarea>
+  <textarea name="comment" placeholder="與他人分享你的體驗" required></textarea>
 </div>
 
 <div class="report">

@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -324,40 +323,191 @@
 
 
               map.on('click', 'real-icons', (e) => {
-                let p = e.features[0].properties;
+                const p = e.features[0].properties;
 
-                // 若 properties 是字串就解析
-                if (typeof p === 'string') {
-                  try {
-                    p = JSON.parse(p);
-                  } catch (error) {
-                    console.error('❌ 無法解析 properties:', error);
-                    return;
-                  }
-                }
+                new mapboxgl.Popup({
+                    maxWidth: '720px'
+                  })
+                  .setLngLat(e.lngLat)
+                  .setHTML(`
+<!DOCTYPE html>
+<html lang="en">
 
-                const query = new URLSearchParams({
-                  data: JSON.stringify(p)
-                }).toString();
-
-                fetch(`popup-content.php?${query}`)
-
-                fetch(`popup-content.php?${query}`)
-                  .then(res => res.text())
-                  .then(html => {
-                    new mapboxgl.Popup({
-                        maxWidth: '720px'
-                      })
-                      .setLngLat(e.lngLat)
-                      .setHTML(html)
-                      .addTo(map);
-                  });
-              });
-            });
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loading page</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
-      }
+            
+        .container {
+            max-width: 700px;
+            max-height: 700px;
+            overflow-y: auto;
+            padding: 10px;
+            box-sizing: border-box;
+        }
 
-      // 確保四個 icon 都載入成功再載入 GeoJSON
+        .information {
+            display: flex;
+            align-items: baseline;
+            gap: 8vh;
+            margin: 3vh;
+        }
+
+        .title {
+            color: #1a8f76;
+            font-size: 25px;
+        }
+
+        .addr {
+            font-size: 12px;
+            color: #898989;
+        }
+
+        .buttons {
+            gap: 2vh;
+            margin: 2vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .buttons button {
+            width: 12vh;
+            height: 12vh;
+            display: flex;
+            flex-direction: column; /* 垂直排列 */
+            justify-content: center;
+            align-items: center;
+            background-color: #d9d9d9;
+            border: none;
+            border-radius: 15px;
+            padding: 5px;
+        }
+
+        .buttons img {
+            width: 70%;
+            height: auto;
+        }
+
+        .buttons .text {
+            color: #737373;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 1vh;
+        }
+
+        .comment-container {
+            margin: 2vh;
+        }
+
+        .comment {
+            color: #000000;
+            font-size: 20px;
+        }
+
+        ul {
+            margin: 2vh;
+        }
+        
+        .addBtn-container {
+            display: flex;
+            justify-content: flex-end;
+            margin: 2vh;
+        }
+        
+        .addBtn {
+            margin: 2vh; 
+            background-color: #f77d4f; 
+            color: white; 
+            border: none; 
+            padding: 5px 10px; 
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="information">
+            <h3 class="title">${p.name}</h3>
+            <span class="addr">${p.address || '無地址資訊'}</span>
+        </div>
+        <div class="buttons">
+            <button>
+                <img src="search-icon/29.png">
+                <div class="text">坡道</div>
+            </button>
+            <button>
+                <img src="search-icon/30.png">
+                <div class="text">自動門</div>
+            </button>
+            <button>
+                <img src="search-icon/31.png">
+                <div class="text">電梯</div>
+            </button>
+            <button>
+                <img src="search-icon/32.png">
+                <div class="text">扶手</div>
+            </button>
+            <button>
+                <img src="search-icon/33.png">
+                <div class="text">無障礙廁所</div>
+            </button>
+            <button>
+                <img src="search-icon/34.png">
+                <div class="text">無障礙停車場</div>
+            </button>
+        </div>
+        <div class="comment-container">
+            <h4 class="comment">評論：</h4>
+            <ul>
+                <li>匿名1：出入方便</li>
+                <li>匿名2：尚可</li>
+            </ul>
+          </div>
+        <div class="addBtn-container">
+            <button class="addBtn">新增回饋</button>
+        </div>
+    </div>
+</body>
+
+</html>
+    `)
+                  .addTo(map);
+              });
+               const getQueryParam = (param) => {
+              const urlParams = new URLSearchParams(window.location.search);
+              return urlParams.get(param);
+            };
+
+            const newLat = parseFloat(getQueryParam('lat'));
+            const newLng = parseFloat(getQueryParam('lng'));
+            const newName = decodeURIComponent(getQueryParam('name') || '');
+if (!isNaN(newLat) && !isNaN(newLng)) {
+  const newMarker = new mapboxgl.Marker({ color: 'red' })
+    .setLngLat([newLng, newLat])
+    .addTo(map);
+
+  new mapboxgl.Popup()
+    .setLngLat([newLng, newLat])
+    .setHTML(`<strong>${newName}</strong><br>這是你剛新增的地點`)
+    .addTo(map);
+
+  map.flyTo({
+    center: [newLng, newLat],
+    zoom: 17
+  });
+}
+          });
+      }
+    }
+
       icons.forEach(name => {
         map.loadImage(`icon/${name}.png`, (err, image) => {
           if (err) {
