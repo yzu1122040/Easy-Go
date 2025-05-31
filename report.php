@@ -366,7 +366,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   <div class="main-content">
     <form class="form-wrapper" action="submit.php" method="post" enctype="multipart/form-data">
       <div class="input-group">
-        <input type="text" name="address" placeholder="輸入地址" required>
+        <input type="text" name="address" placeholder="輸入地址" required
+          value="<?= htmlspecialchars($_GET['address'] ?? '') ?>">
       </div>
 
       <div class="facility-groups">

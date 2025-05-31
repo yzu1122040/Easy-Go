@@ -1,93 +1,59 @@
 <?php
-$data = json_decode($_GET['data'], true);
+// ✅ 修正語法錯誤
+$data = json_decode($_GET['data'] ?? '{}', true);
 $name = $data['name'] ?? '未命名';
 
-$address = $data['addr:full'] ?? null;
+// ✅ 開啟 SQLite DB
+$db = new SQLite3('reports.db');
 
+// ✅ 取得評論與圖片
+$stmt = $db->prepare('SELECT comment, media_path, is_anonymous, created_at, facilities FROM reports WHERE name = :name ORDER BY created_at DESC');
+$stmt->bindValue(':name', $name, SQLITE3_TEXT);
+$results = $stmt->execute();
+
+// ✅ 評論、圖片、設施統計初始化
+$comments = [];
+$images = [];
+$facilityCount = [];
+
+// ✅ 整理資料
+while ($row = $results->fetchArray(SQLITE3_ASSOC)) {
+    if (!empty($row['comment'])) {
+        $prefix = $row['is_anonymous'] ? '匿名' : '使用者';
+        $comments[] = "$prefix ({$row['created_at']})：{$row['comment']}";
+    }
+
+    if (!empty($row['media_path'])) {
+        $images[] = htmlspecialchars($row['media_path']);
+    }
+
+    // ✅ 設施欄位為 JSON 陣列或以逗號分隔字串時處理
+    $facilities = $row['facilities'] ?? [];
+    if (is_string($facilities)) {
+        $facilities = json_decode($facilities, true);
+        if (!is_array($facilities)) {
+            $facilities = explode(',', $facilities); // fallback
+        }
+    }
+
+    foreach ($facilities as $code) {
+        $code = trim((string)$code);
+        if (!isset($facilityCount[$code])) {
+            $facilityCount[$code] = 0;
+        }
+        $facilityCount[$code]++;
+    }
+}
+
+// ✅ 地址處理邏輯
+$address = $data['addr:full'] ?? null;
 if (!$address) {
     $street = $data['addr:street'] ?? '';
     $housenumber = $data['addr:housenumber'] ?? '';
-    if ($street || $housenumber) {
-        $address = $street . $housenumber;
-    } else {
-        $address = '無地址資訊';
-    }
+    $address = ($street || $housenumber) ? $street . $housenumber : '無地址資訊';
 }
-
-$feedbackFile = 'data/reports.json';
-$feedbackData = file_exists($feedbackFile) ? json_decode(file_get_contents($feedbackFile), true) : [];
-
-$comments = [];
-$images = [];
-$facilityCount = []; // 記錄每項設施的票數
-
-foreach ($feedbackData as $entry) {
-    if (($entry['name'] ?? '') === $name) {
-
-        // 收集評論
-        if (!empty($entry['comment'])) {
-            $prefix = ($entry['is_anonymous'] ?? 1) ? '匿名' : '使用者';
-            $time = $entry['created_at'] ?? '';
-            $comments[] = "$prefix（$time）：" . $entry['comment'];
-        }
-
-        // 收集圖片
-        if (!empty($entry['media_path'])) {
-            $images[] = $entry['media_path'];
-        }
-
-        // 收集設施票數
-        $rawFacilities = $entry['facilities'] ?? [];
-        if (is_string($rawFacilities)) {
-            $rawFacilities = explode(",", $rawFacilities);
-        }
-
-        foreach ($rawFacilities as $code) {
-            $code = (string)$code;
-            if (!isset($facilityCount[$code])) {
-                $facilityCount[$code] = 0;
-            }
-            $facilityCount[$code]++;
-        }
-    }
-}
-
-
-$facilityCount = []; // 記錄每項設施的票數
-
-foreach ($feedbackData as $entry) {
-    if (($entry['name'] ?? '') === $name) {
-        // 統計評論與圖片（保留原本的）
-        if (!empty($entry['comment'])) {
-            $prefix = ($entry['is_anonymous'] ?? 1) ? '匿名' : '使用者';
-            $time = $entry['created_at'] ?? '';
-            $comments[] = "$prefix（$time）：" . $entry['comment'];
-        }
-
-        if (!empty($entry['media_path'])) {
-            $images[] = $entry['media_path'];
-        }
-
-        $rawFacilities = $entry['facilities'] ?? [];
-        if (is_string($rawFacilities)) {
-            $rawFacilities = explode(",", $rawFacilities);
-        }
-
-        // 統計設施出現次數
-        foreach ($entry['facilities'] ?? [] as $code) {
-            $code = (string)$code;
-            if (!isset($facilityCount[$code])) {
-                $facilityCount[$code] = 0;
-            }
-            $facilityCount[$code]++;
-            echo "<pre>";
-            print_r($facilityCount);
-            echo "</pre>";
-        }
-    }
-}
-
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -165,9 +131,31 @@ foreach ($feedbackData as $entry) {
             margin: 2vh;
         }
 
-        .comment {
+        .comment-container h4 {
             color: #000000;
             font-size: 20px;
+            margin-bottom: 1vh;
+        }
+
+        .comment-scroll {
+            max-height: 150px;
+            overflow-y: auto;
+            padding-right: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+
+        .comment-scroll ul {
+            margin: 0;
+            padding: 10px;
+            list-style-type: disc;
+        }
+
+        .comment-scroll li {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 0.5em;
         }
 
         ul {
@@ -200,6 +188,30 @@ foreach ($feedbackData as $entry) {
             border: none;
             padding: 5px 10px;
             border-radius: 5px;
+        }
+
+        .photo-container {
+            width: 100%;
+            max-height: 200px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+
+        .photo-slider {
+            display: inline-flex;
+            gap: 10px;
+        }
+
+        .photo-slider img {
+            height: 180px;
+            width: auto;
+            flex-shrink: 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
         }
     </style>
 </head>
@@ -238,32 +250,40 @@ foreach ($feedbackData as $entry) {
         </div>
 
         <div class="comment-container">
-            <h4 class="comment">評論：</h4>
-            <ul>
-                <?php if (!empty($comments)): ?>
-                    <?php foreach ($comments as $c): ?>
-                        <li><?= htmlspecialchars($c) ?></li>
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <li>目前尚無評論</li>
-                <?php endif; ?>
-            </ul>
-            <div class="comment-photo">
+            <h4>評論：</h4>
+            <div class="comment-scroll">
+                <ul>
+                    <?php if (!empty($comments)): ?>
+                        <?php foreach ($comments as $c): ?>
+                            <li><?= htmlspecialchars($c) ?></li>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <li>目前尚無評論</li>
+                    <?php endif; ?>
+                </ul>
+            </div>
+
+            <div class="photo-container">
                 <?php if (!empty($images)): ?>
-                    <?php foreach ($images as $img): ?>
-                        <img src="<?= htmlspecialchars($img) ?>" alt="使用者上傳圖片">
-                    <?php endforeach; ?>
+                    <div class="photo-slider">
+                        <?php foreach ($images as $img): ?>
+                            <img src="<?= htmlspecialchars($img) ?>" alt="使用者上傳圖片">
+                        <?php endforeach; ?>
+                    </div>
                 <?php else: ?>
                     <span style="font-size: 14px; color: #888;">目前尚無圖片</span>
                 <?php endif; ?>
             </div>
-
         </div>
+    </div>
+    <div class="addBtn-container">
         <form action="report.php" method="get">
             <input type="hidden" name="place" value="<?= htmlspecialchars($name) ?>">
+            <input type="hidden" name="address" value="<?= htmlspecialchars($address) ?>">
             <button type="submit" class="addBtn">新增回饋</button>
         </form>
     </div>
+
 </body>
 
 </html>
