@@ -1,4 +1,4 @@
-<?php 
+<?php
 date_default_timezone_set('Asia/Taipei');
 session_start();
 
@@ -120,7 +120,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // 用 session 儲存提示訊息，然後跳轉回 index.php
     $_SESSION['msg'] = "✅ 資料提交成功！地址：$address，地點：$placeName，設施：" . implode(", ", $facilityNames);
-    header("Location: index.php");
+    header("Location: map.php?highlight=" . urlencode($placeName));
     exit;
 }
-?>

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <title>自訂灰色 icon 測試地圖</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"></script>
     <link href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css" rel="stylesheet" />
+    <title>Main page</title>
     <style>
         * {
             box-sizing: border-box;
@@ -19,6 +19,16 @@
             overflow-x: hidden;
         }
 
+        /* 地圖在最底層鋪滿全螢幕 */
+        #map {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+        }
+
         /* 頂部 header 固定 + 內容可縮放 */
         header {
             position: fixed;
@@ -28,7 +38,7 @@
             z-index: 2;
         }
 
-        .container {
+        .search-container {
             background-color: white;
             width: 100%;
             height: 12vh;
@@ -41,7 +51,13 @@
             padding: 3vh;
         }
 
-        .container img {
+        .search-container-left {
+            display: flex;
+            align-items: center;
+            gap: 18vh;
+        }
+
+        .search-container-left img {
             width: 20vw;
             /* 根據螢幕寬度調整大小 */
             max-width: 200px;
@@ -50,14 +66,49 @@
             object-fit: contain;
         }
 
-        .slogan {
-            color: #678d87;
-            margin-right: 20vh;
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
         }
 
-        #map {
-            width: 100vw;
-            height: 100vh;
+        .search-input {
+            width: 50vw;
+            max-width: 400px;
+            height: 7vh;
+            padding: 8px 12px;
+            font-size: 1rem;
+            border: none;
+            background-color: #d9d9d9;
+        }
+
+        .searchBtn {
+            height: 7vh;
+            width: 7vh;
+            background-color: #678d87;
+            border: none;
+        }
+
+        .searchBtn img {
+            height: 5vh;
+            width: auto;
+        }
+
+        .settingBtn {
+            margin-left: 3vh;
+            background-color: white;
+            border: none;
+        }
+
+        .settingBtn img {
+            height: 7vh;
+            width: auto;
+        }
+
+
+        .slogan {
+            color: #678d87;
+            margin-right: 15vh;
         }
 
         .logo-container {
@@ -120,13 +171,25 @@
 <body>
     <div id="map"></div>
     <header>
-        <div class="container">
-            <a href="./index.php">
-                <img src="./photo/Easy Go(小).png">
-            </a>
+        <div class="search-container">
+            <div class="search-container-left">
+                <a href="./index.php">
+                    <img src="./photo/Easy Go(小).png">
+                </a>
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="搜尋地點或地址" />
+                    <button class="searchBtn">
+                        <img src="./icon/search.png">
+                    </button>
+                    <button class="settingBtn">
+                        <img src="./icon/settingbar.png">
+                    </button>
+                </div>
+            </div>
             <h4 class="slogan">無障礙生活，從 Easy go 開始 !</h4>
         </div>
     </header>
+
     <div class="logo-container">
         <button class="searchPageBtn" onclick="location.href='index.php'">
             <img src="./photo/1.png">
@@ -163,8 +226,8 @@
         const map = new mapboxgl.Map({
             container: 'map',
             style: 'mapbox://styles/mapbox/streets-v11',
-            center: [121.5, 25.04],
-            zoom: 13
+            center: [121.4, 25.04],
+            zoom: 14
         });
 
         map.on('load', () => {
@@ -183,6 +246,7 @@
                     fetch('data/taipei-taoyuan-points.geojson')
                         .then(res => res.json())
                         .then(data => {
+
                             const allowedIcons = ['restaurant', 'shop', 'pharmacy', 'parking'];
 
                             data.features = data.features.map(f => {
@@ -251,23 +315,71 @@
                                 }
                             });
 
+                            const urlParams = new URLSearchParams(window.location.search);
+                            const highlightName = urlParams.get('highlight');
 
+                            if (highlightName) {
+                                const matchedFeature = data.features.find(f => f.properties.name === highlightName);
+                                if (matchedFeature) {
+                                    const coords = matchedFeature.geometry.coordinates;
+                                    const properties = matchedFeature.properties;
 
+                                    const query = new URLSearchParams({
+                                        data: JSON.stringify(properties)
+                                    }).toString();
+
+                                    fetch(`popup-content.php?${query}`)
+                                        .then(res => res.text())
+                                        .then(html => {
+                                            new mapboxgl.Popup({
+                                                    maxWidth: '720px'
+                                                })
+                                                .setLngLat(coords)
+                                                .setHTML(html)
+                                                .addTo(map);
+
+                                            map.flyTo({
+                                                center: coords,
+                                                zoom: 17,
+                                                speed: 0.8
+                                            });
+                                        });
+                                }
+                            }
 
                             console.log("✅ 地圖中所有 symbol 圖層（含 icon）：");
                             map.getStyle().layers
                                 .filter(layer => layer.type === 'symbol')
                                 .forEach(layer => console.log(layer.id));
 
+                            map.on('click', 'real-icons', (e) => {
+                                let p = e.features[0].properties;
 
-                            map.on('click', 'icon-background-dots', (e) => {
-                                const p = e.features[0].properties;
-                                new mapboxgl.Popup()
-                                    .setLngLat(e.lngLat)
-                                    .setHTML(`<strong>${p.name}</strong><br>類別：${p.category}`)
-                                    .addTo(map);
+                                // 若 properties 是字串就解析
+                                if (typeof p === 'string') {
+                                    try {
+                                        p = JSON.parse(p);
+                                    } catch (error) {
+                                        console.error('❌ 無法解析 properties:', error);
+                                        return;
+                                    }
+                                }
+
+                                const query = new URLSearchParams({
+                                    data: JSON.stringify(p)
+                                }).toString();
+
+                                fetch(`popup-content.php?${query}`)
+                                    .then(res => res.text())
+                                    .then(html => {
+                                        new mapboxgl.Popup({
+                                                maxWidth: '720px'
+                                            })
+                                            .setLngLat(e.lngLat)
+                                            .setHTML(html)
+                                            .addTo(map);
+                                    });
                             });
-
                         });
                 }
             }
@@ -286,8 +398,9 @@
                     checkAndLoadData();
                 });
             });
-        }); // 👈這一行你原本漏掉的 `})`，是最關鍵的結束符號
+        });
     </script>
+
 </body>
 
 </html>
