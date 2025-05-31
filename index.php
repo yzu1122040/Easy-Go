@@ -106,7 +106,7 @@
   z-index: 99;
   pointer-events: none;
   color: rgba(255, 255, 255, 0.65);;
-    }
+}
 
 .prompt-img {
   position: absolute;
@@ -119,7 +119,7 @@
   pointer-events: none;
   height: 12dvh; /* 可依需要調整圖片大小 */
   filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
-    }
+}
 
     .sidebar {
       position: fixed;
@@ -250,7 +250,7 @@
 }
  .background-hover-area:hover ~ .prompt-img {
   opacity: 1;
-    }
+}
 
 .sidebar button {
       margin-top: 10px;
@@ -289,7 +289,7 @@
       <div class="card" onclick="location.href='tutorial.html'">
         <h3>如何使用</h3>
         <p>快速了解 Easy Go 的使用方式</p>
-        </div>
+      </div>
       <div class="card" onclick="toggleSidebar()">
         <h3>留言牆</h3>
         <p>歡迎留言分享你的建議與回饋</p>
@@ -348,7 +348,7 @@
         });
         list.appendChild(div);
       });
-        }
+    }
 
     function addMessage() {
       const text = document.getElementById('newMessage').value.trim();
@@ -356,7 +356,7 @@
       messages.push({ text, replies: [] });
       document.getElementById('newMessage').value = '';
       renderMessages();
-        }
+    }
 
     function deleteMessage(i) {
       messages.splice(i, 1);
@@ -370,7 +370,7 @@
         renderMessages();
       }
     }
-  </script>
+</script>
 
 
 </body>

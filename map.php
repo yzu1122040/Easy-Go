@@ -402,9 +402,9 @@
     <header>
         <div class="search-container">
             <div class="search-container-left">
-            <a href="./index.php">
-                <img src="./photo/Easy Go(小).png">
-            </a>
+                <a href="./index.php">
+                    <img src="./photo/Easy Go(小).png">
+                </a>
                 <div class="search-box">
                     <input type="text" class="search-input" id="searchInput" placeholder="搜尋地點或地址" />
                     <button class="searchBtn">
@@ -528,13 +528,13 @@
             });
 
             function checkAndLoadData() {
-                if (loadedImages === icons.length) {
-                    fetch('data/taipei-taoyuan-points.geojson')
-                        .then(res => res.json())
-                        .then(data => {
+    if (loadedImages === icons.length) {
+        fetch('data/taipei-taoyuan-points.geojson')
+            .then(res => res.json())
+            .then(data => {
                 allFeatures = data.features
                     .map(f => {
-                                    const t = f.properties || {};
+                        const t = f.properties || {};
                         let icon;
 
                         if (["restaurant", "fast_food", "cafe", "food_court"].includes(t.amenity)) {
@@ -560,19 +560,19 @@
                         let address = addressParts.filter(part => part.trim()).join('');
                         if (t.branch) address += `（${t.branch}）`;
 
-                                    return {
-                                        ...f,
-                                        properties: {
-                                            ...t,
-                                            icon,
-                                            name: t.name || "未命名",
+                        return {
+                            ...f,
+                            properties: {
+                                ...t,
+                                icon,
+                                name: t.name || "未命名",
                                 category: t.amenity || t.shop || "未知",
                                 address
-                                        }
-                                    };
-                                })
+                            }
+                        };
+                    })
                     .filter(f => f !== null);
-
+                            
 
                             map.addSource('real-points', {
                                 type: 'geojson',
@@ -611,7 +611,7 @@
                                         ['image', ['get', 'icon']],  // 先找指定的 icon
                                         'default'                   // 找不到就 fallback
                                     ],
-                                    'icon-size': 0.04,
+                        'icon-size': 0.04,
                                     'icon-allow-overlap': true,
                                     'icon-ignore-placement': true
                                 }
@@ -722,9 +722,9 @@
             icons.forEach(name => {
                 map.loadImage(`icon/${name}.png`, (err, image) => {
                     if (!err && image) {
-                    if (!map.hasImage(name)) {
-                        map.addImage(name, image);
-                    }
+                        if (!map.hasImage(name)) {
+                            map.addImage(name, image);
+                        }
                     } else {
                         // 載入失敗就使用 default.png
                         map.loadImage('icon/default.png', (fallbackErr, fallbackImg) => {
