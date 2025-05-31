@@ -628,6 +628,7 @@
 
                             map.on('click', 'real-icons', (e) => {
                                 const p = e.features[0].properties;
+                                
                                 console.log(p); // ← 確認是否有 address
                                 new mapboxgl.Popup({ maxWidth: '720px' })
                                     .setLngLat(e.lngLat)
@@ -695,9 +696,10 @@
 
                                 if (result) {
                                     const [lng, lat] = result.geometry.coordinates;
+                                    const p = result.properties;
                                     map.flyTo({ center: [lng, lat], zoom: 17 });
 
-                                    new mapboxgl.Popup({ maxWidth: "400px" })
+                                    new mapboxgl.Popup({ maxWidth: "720px" })
                                         .setLngLat([lng, lat])
                                         .setHTML(`
        <div class="container">
