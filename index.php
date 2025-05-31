@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
+
   <title>Main page</title>
   <style>
     body {
@@ -94,32 +95,35 @@
       text-decoration: underline;
     }
 
-   .prompt-text {
-  position: absolute;
-  top: 45%;              /* ⬅️ 原本是 30%，這裡往上提 */
-  left: 90%;
-  transform: translate(-50%, -50%);
-  font-size: 15em;
-  color: white;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-  z-index: 99;
-  pointer-events: none;
-  color: rgba(255, 255, 255, 0.65);;
-}
+    .prompt-text {
+      position: absolute;
+      top: 45%;
+      /* ⬅️ 原本是 30%，這裡往上提 */
+      left: 90%;
+      transform: translate(-50%, -50%);
+      font-size: 15em;
+      color: white;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      z-index: 99;
+      pointer-events: none;
+      color: rgba(255, 255, 255, 0.65);
+      ;
+    }
 
-.prompt-img {
-  position: absolute;
-  top: 10dvh;
-  left: 40dvh;
-  transform: translate(-50%, 50%) rotate(-35deg);
-  opacity: 0;
-  transition: opacity 1.2s ease;
-  z-index: 10;
-  pointer-events: none;
-  height: 12dvh; /* 可依需要調整圖片大小 */
-  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
-}
+    .prompt-img {
+      position: absolute;
+      top: 10dvh;
+      left: 40dvh;
+      transform: translate(-50%, 50%) rotate(-35deg);
+      opacity: 0;
+      transition: opacity 1.2s ease;
+      z-index: 10;
+      pointer-events: none;
+      height: 12dvh;
+      /* 可依需要調整圖片大小 */
+      filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+    }
 
     .sidebar {
       position: fixed;
@@ -219,7 +223,7 @@
       left: 0;
       width: 100vw;
       height: 100vh;
-      background-color:rgba(125, 124, 124, 0.47);
+      background-color: rgba(125, 124, 124, 0.47);
       opacity: 0;
       transition: opacity 0.4s;
       z-index: 3;
@@ -243,16 +247,18 @@
     .background-hover-area:hover~.overlay-dark,
     .background-hover-area:hover~.map-text {
       opacity: 1;
-      
-    }
-    .background-hover-area:hover ~ .prompt-text {
-  opacity: 1;
-}
- .background-hover-area:hover ~ .prompt-img {
-  opacity: 1;
-}
 
-.sidebar button {
+    }
+
+    .background-hover-area:hover~.prompt-text {
+      opacity: 1;
+    }
+
+    .background-hover-area:hover~.prompt-img {
+      opacity: 1;
+    }
+
+    .sidebar button {
       margin-top: 10px;
       background: #f77d4f;
       color: white;
@@ -269,11 +275,10 @@
       font-size: 1em;
     }
 
-.sidebar.sidebar-hidden {
-  display: none; /* 隱藏不佔位 */
-}
-
-
+    .sidebar.sidebar-hidden {
+      display: none;
+      /* 隱藏不佔位 */
+    }
   </style>
 </head>
 
@@ -281,7 +286,7 @@
   <div class="background"></div>
   <div class="background-hover-area" onclick="location.href='map.php'"></div>
   <div class="overlay-dark"></div>
-   <div class="prompt-text">》</div>
+  <div class="prompt-text">》</div>
   <img src="./photo/Easy Go(小).png" class="prompt-img" alt="Easy GO!">
   <div class="content-box">
     <h1>無障礙生活，從 Easy Go 開始！</h1>
@@ -303,7 +308,7 @@
   <div class="footer">
     <span>Powered by Easy Go 團隊｜<a href="aboutus.html">關於我們</a></span>
   </div>
-</div>
+  </div>
   <div id="sidebar" class="sidebar sidebar-hidden">
     <h3>留言牆</h3>
     <div id="messageList"></div>
@@ -311,8 +316,10 @@
     <button onclick="addMessage()">新增留言</button>
   </div>
 
+
+
   <script>
-   const sidebar = document.getElementById('sidebar');
+    const sidebar = document.getElementById('sidebar');
     let messages = [];
 
     function toggleSidebar() {
@@ -329,48 +336,125 @@
       }
     }
 
-    function renderMessages() {
-      const list = document.getElementById('messageList');
-      list.innerHTML = '';
-      messages.forEach((msg, i) => {
-        const div = document.createElement('div');
-        div.className = 'message';
-        div.innerHTML = `
-          ${msg.text}
-          <button onclick="deleteMessage(${i})">刪除</button>
-          <button onclick="replyPrompt(${i})">回覆</button>
-        `;
-        msg.replies.forEach(r => {
-          const reply = document.createElement('div');
-          reply.className = 'reply';
-          reply.innerText = r;
-          div.appendChild(reply);
-        });
-        list.appendChild(div);
-      });
+    function getTimeString() {
+      const now = new Date();
+      return now.toLocaleString(); // 顯示本地時間
     }
+
+
+
 
     function addMessage() {
       const text = document.getElementById('newMessage').value.trim();
-      if (!text) return;
-      messages.push({ text, replies: [] });
-      document.getElementById('newMessage').value = '';
-      renderMessages();
+      if (!text) return alert("請輸入留言");
+
+      fetch('message.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `text=${encodeURIComponent(text)}&name=匿名`
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            document.getElementById('newMessage').value = '';  // 清空留言框
+            loadMessages();  // 重新載入留言
+          } else {
+            alert(data.message);  // 顯示錯誤訊息
+          }
+        });
     }
 
-    function deleteMessage(i) {
-      messages.splice(i, 1);
-      renderMessages();
+    function loadMessages() {
+      fetch('message.php')
+        .then(res => res.json())
+        .then(data => {
+          const list = document.getElementById('messageList');
+          list.innerHTML = '';
+          data.forEach(msg => {
+            const div = document.createElement('div');
+            div.className = 'message';
+            div.innerHTML = `
+            <div>${msg.text}</div>
+            <div style="font-size: 0.8em; color: gray;">留言時間：${msg.created_at}</div>
+            <button onclick="deleteMessage(${msg.id})">刪除</button>
+            <button onclick="toggleReplyInput(${msg.id})">回覆</button>
+
+            <div id="replySection-${msg.id}" style="display:none;">
+              <textarea id="replyInput-${msg.id}" placeholder="輸入回覆..."></textarea>
+              <button onclick="submitReply(${msg.id})">送出回覆</button>
+            </div>
+<div class="replies">
+  ${msg.replies.map(reply => `
+    <div class="reply">
+      <div>${reply.text}</div>
+      <div style="font-size: 0.75em; color: gray;">回覆時間：${reply.created_at}</div>
+    </div>
+  `).join('')}
+</div>
+
+          `;
+            list.appendChild(div);
+          });
+        });
     }
 
-    function replyPrompt(i) {
-      const reply = prompt("輸入回覆內容：");
-      if (reply) {
-        messages[i].replies.push(reply);
-        renderMessages();
-      }
+
+
+
+    function toggleReplyInput(messageId) {
+      const replyDiv = document.getElementById(`replySection-${messageId}`);
+      replyDiv.style.display = replyDiv.style.display === 'none' ? 'block' : 'none';
     }
-</script>
+
+
+
+    function deleteMessage(messageId) {
+      fetch('message.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `delete_id=${messageId}`
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            loadMessages();  // 重新載入留言
+          } else {
+            alert(data.message);  // 顯示錯誤訊息
+          }
+        });
+    }
+
+
+    function toggleReplyInput(messageId) {
+      const replyDiv = document.getElementById(`replySection-${messageId}`);
+      replyDiv.style.display = replyDiv.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // 新增回覆
+    function submitReply(messageId) {
+      const replyText = document.getElementById(`replyInput-${messageId}`).value.trim();
+      if (!replyText) return alert("請輸入回覆");
+
+      fetch('message.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `reply_text=${encodeURIComponent(replyText)}&message_id=${messageId}`
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            loadMessages();  // 重新載入留言
+          } else {
+            alert(data.message);  // 顯示錯誤訊息
+          }
+        });
+    }
+
+    // 頁面載入時顯示留言
+    window.onload = loadMessages;
+
+  </script>
+
 
 
 </body>

@@ -2,14 +2,9 @@
 <html lang="en">
 
 <head>
-<<<<<<< HEAD
     <meta charset="utf-8">
     <title>地圖</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-=======
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
->>>>>>> 4761b1a21f631ca786d6b310429f4e912c6bd217
     <script src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"></script>
     <link href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css" rel="stylesheet" />
     <title>Main page</title>
@@ -412,7 +407,6 @@
                     <img src="./photo/Easy Go(小).png">
                 </a>
                 <div class="search-box">
-<<<<<<< HEAD
                     <input type="text" class="search-input" id="searchInput" placeholder="搜尋地點或地址" />
                     <button class="searchBtn">
                         <img src="./icon/search.png">
@@ -421,15 +415,6 @@
                         <img src="./icon/settingbar.png" alt="設定">
                     </button>
 
-=======
-                    <input type="text" class="search-input" placeholder="搜尋地點或地址" />
-                    <button class="searchBtn">
-                        <img src="./icon/search.png">
-                    </button>
-                    <button class="settingBtn">
-                        <img src="./icon/settingbar.png">
-                    </button>
->>>>>>> 4761b1a21f631ca786d6b310429f4e912c6bd217
                 </div>
             </div>
             <h4 class="slogan">無障礙生活，從 Easy go 開始 !</h4>
@@ -439,7 +424,6 @@
 
         </div>
     </header>
-<<<<<<< HEAD
     <div id="filterPanel" class="hidden">
         <button class="close-btn" onclick="toggleFilterPanel()">✕</button>
 
@@ -477,8 +461,6 @@
         <button class="confirm-btn" onclick="confirmFilter()">確認</button>
     </div>
 
-=======
->>>>>>> 4761b1a21f631ca786d6b310429f4e912c6bd217
 
     <div class="logo-container">
         <button class="searchPageBtn" onclick="location.href='index.php'">
@@ -505,6 +487,11 @@
             <img src="./icon/pharmacy.png" />
         </div>
     </div>
+    <div class="addBtn-container">
+        <button class="addBtn">新增回饋</button>
+    </div>
+    </div>
+
 
 
 
@@ -547,60 +534,54 @@
             });
 
             function checkAndLoadData() {
-<<<<<<< HEAD
-    if (loadedImages === icons.length) {
-        fetch('data/taipei-taoyuan-points.geojson')
-            .then(res => res.json())
-            .then(data => {
-                allFeatures = data.features
-                    .map(f => {
-                        const t = f.properties || {};
-                        let icon;
-=======
                 if (loadedImages === icons.length) {
                     fetch('data/taipei-taoyuan-points.geojson')
                         .then(res => res.json())
                         .then(data => {
+                            allFeatures = data.features
+                                .map(f => {
+                                    const t = f.properties || {};
+                                    let icon;
 
-                            const allowedIcons = ['restaurant', 'shop', 'pharmacy', 'parking'];
->>>>>>> 4761b1a21f631ca786d6b310429f4e912c6bd217
 
-                        if (["restaurant", "fast_food", "cafe", "food_court"].includes(t.amenity)) {
-                            icon = "restaurant";
-                        } else if (t.amenity === "pharmacy" || t.shop === "chemist" || t.shop === "pharmacy") {
-                            icon = "pharmacy";
-                        } else if (t.shop && (!t.amenity || !t.amenity.includes("parking"))) {
-                            icon = "shop";
-                        } else if (t.amenity && t.amenity.includes("parking")) {
-                            return null; // 過濾掉包含 parking 的項目
-                        } else {
-                            icon = "default"; // fallback
-                        }
+                                    const allowedIcons = ['restaurant', 'shop', 'pharmacy', 'parking'];
 
-                        // 組合地址
-                        const addressParts = [
-                            t['addr:country'] || '',
-                            t['addr:city'] || '',
-                            t['addr:district'] || '',
-                            t['addr:street'] || '',
-                            t['addr:housenumber'] || ''
-                        ];
-                        let address = addressParts.filter(part => part.trim()).join('');
-                        if (t.branch) address += `（${t.branch}）`;
+                                    if (["restaurant", "fast_food", "cafe", "food_court"].includes(t.amenity)) {
+                                        icon = "restaurant";
+                                    } else if (t.amenity === "pharmacy" || t.shop === "chemist" || t.shop === "pharmacy") {
+                                        icon = "pharmacy";
+                                    } else if (t.shop && (!t.amenity || !t.amenity.includes("parking"))) {
+                                        icon = "shop";
+                                    } else if (t.amenity && t.amenity.includes("parking")) {
+                                        return null; // 過濾掉包含 parking 的項目
+                                    } else {
+                                        icon = "default"; // fallback
+                                    }
 
-                        return {
-                            ...f,
-                            properties: {
-                                ...t,
-                                icon,
-                                name: t.name || "未命名",
-                                category: t.amenity || t.shop || "未知",
-                                address
-                            }
-                        };
-                    })
-                    .filter(f => f !== null);
-                            
+                                    // 組合地址
+                                    const addressParts = [
+                                        t['addr:country'] || '',
+                                        t['addr:city'] || '',
+                                        t['addr:district'] || '',
+                                        t['addr:street'] || '',
+                                        t['addr:housenumber'] || ''
+                                    ];
+                                    let address = addressParts.filter(part => part.trim()).join('');
+                                    if (t.branch) address += `（${t.branch}）`;
+
+                                    return {
+                                        ...f,
+                                        properties: {
+                                            ...t,
+                                            icon,
+                                            name: t.name || "未命名",
+                                            category: t.amenity || t.shop || "未知",
+                                            address
+                                        }
+                                    };
+                                })
+                                .filter(f => f !== null);
+
 
                             map.addSource('real-points', {
                                 type: 'geojson',
@@ -639,13 +620,12 @@
                                         ['image', ['get', 'icon']],  // 先找指定的 icon
                                         'default'                   // 找不到就 fallback
                                     ],
-                        'icon-size': 0.04,
+                                    'icon-size': 0.04,
                                     'icon-allow-overlap': true,
                                     'icon-ignore-placement': true
                                 }
                             });
 
-<<<<<<< HEAD
                             map.on('click', 'real-icons', (e) => {
                                 const p = e.features[0].properties;
                                 console.log(p); // ← 確認是否有 address
@@ -695,9 +675,7 @@
             <button class="addBtn">新增回饋</button>
         </div>
     </div>
-</body>
 
-</html>
     `)
                                     .addTo(map);
                             });
@@ -705,8 +683,9 @@
                             // ✅ 搜尋按鈕功能保留不變（但放到資料載入完成後）
                             document.querySelector('.searchBtn').addEventListener('click', function () {
                                 const keyword = document.getElementById('searchInput').value.trim();
-                                if (!keyword || allFeatures.length === 0) return;
+                                if (!keyword) return;
 
+                                // 1. 先從 allFeatures 中找本地資料
                                 const result = allFeatures.find(f => {
                                     const p = f.properties;
                                     return (p.name && p.name.includes(keyword)) ||
@@ -718,18 +697,80 @@
                                     const [lng, lat] = result.geometry.coordinates;
                                     map.flyTo({ center: [lng, lat], zoom: 17 });
 
-                                    new mapboxgl.Popup()
+                                    new mapboxgl.Popup({ maxWidth: "400px" })
                                         .setLngLat([lng, lat])
                                         .setHTML(`
-                    <strong>${result.properties.name || '未命名地點'}</strong><br>
-                    分類：${result.properties.category}<br>
-                    地址：${result.properties['addr:full'] || result.properties.address || '無'}
-                  `)
+       <div class="container">
+        <div class="information">
+            <h3 class="title">${p.name}</h3>
+            <span class="addr">${p.address || '無地址資訊'}</span>
+        </div>
+        <div class="buttons">
+            <button>
+                <img src="search-icon/29.png">
+                <div class="text">坡道</div>
+            </button>
+            <button>
+                <img src="search-icon/30.png">
+                <div class="text">自動門</div>
+            </button>
+            <button>
+                <img src="search-icon/31.png">
+                <div class="text">電梯</div>
+            </button>
+            <button>
+                <img src="search-icon/32.png">
+                <div class="text">扶手</div>
+            </button>
+            <button>
+                <img src="search-icon/33.png">
+                <div class="text">無障礙廁所</div>
+            </button>
+            <button>
+                <img src="search-icon/34.png">
+                <div class="text">無障礙停車場</div>
+            </button>
+        </div>
+        <div class="comment-container">
+            <h4 class="comment">評論：</h4>
+            <ul>
+                <li>匿名1：出入方便</li>
+                <li>匿名2：尚可</li>
+            </ul>
+          </div>
+        <div class="addBtn-container">
+            <button class="addBtn">新增回饋</button>
+        </div>
+    </div>
+
+    `)
                                         .addTo(map);
+
+
                                 } else {
-                                    alert("找不到符合的地點");
+                                    // 2. fallback → 使用 Geocoding API 搜外部地址
+                                    const accessToken = mapboxgl.accessToken;
+                                    const encodedKeyword = encodeURIComponent(keyword);
+                                    fetch(`https://api.mapbox.com/geocoding/v5/mapbox.places/${encodedKeyword}.json?access_token=${accessToken}&language=zh-Hant`)
+                                        .then(res => res.json())
+                                        .then(data => {
+                                            if (data.features.length > 0) {
+                                                const [lng, lat] = data.features[0].geometry.coordinates;
+                                                const placeName = data.features[0].place_name;
+
+                                                map.flyTo({ center: [lng, lat], zoom: 17 });
+                                                new mapboxgl.Popup()
+                                                    .setLngLat([lng, lat])
+                                                    .setHTML(`<strong>${placeName}</strong>`)
+                                                    .addTo(map);
+                                            } else {
+                                                alert("❌ 找不到符合的地址");
+                                            }
+                                        });
+
                                 }
                             });
+
 
                             // ✅ URL 自動定位支援
                             const getQueryParam = (param) => new URLSearchParams(window.location.search).get(param);
@@ -743,74 +784,9 @@
                                     .setHTML(`<strong>${newName}</strong><br>這是你剛新增的地點`)
                                     .addTo(map);
                                 map.flyTo({ center: [newLng, newLat], zoom: 17 });
+
+
                             }
-=======
-                            const urlParams = new URLSearchParams(window.location.search);
-                            const highlightName = urlParams.get('highlight');
-
-                            if (highlightName) {
-                                const matchedFeature = data.features.find(f => f.properties.name === highlightName);
-                                if (matchedFeature) {
-                                    const coords = matchedFeature.geometry.coordinates;
-                                    const properties = matchedFeature.properties;
-
-                                    const query = new URLSearchParams({
-                                        data: JSON.stringify(properties)
-                                    }).toString();
-
-                                    fetch(`popup-content.php?${query}`)
-                                        .then(res => res.text())
-                                        .then(html => {
-                                            new mapboxgl.Popup({
-                                                    maxWidth: '720px'
-                                                })
-                                                .setLngLat(coords)
-                                                .setHTML(html)
-                                                .addTo(map);
-
-                                            map.flyTo({
-                                                center: coords,
-                                                zoom: 17,
-                                                speed: 0.8
-                                            });
-                                        });
-                                }
-                            }
-
-                            console.log("✅ 地圖中所有 symbol 圖層（含 icon）：");
-                            map.getStyle().layers
-                                .filter(layer => layer.type === 'symbol')
-                                .forEach(layer => console.log(layer.id));
-
-                            map.on('click', 'real-icons', (e) => {
-                                let p = e.features[0].properties;
-
-                                // 若 properties 是字串就解析
-                                if (typeof p === 'string') {
-                                    try {
-                                        p = JSON.parse(p);
-                                    } catch (error) {
-                                        console.error('❌ 無法解析 properties:', error);
-                                        return;
-                                    }
-                                }
-
-                                const query = new URLSearchParams({
-                                    data: JSON.stringify(p)
-                                }).toString();
-
-                                fetch(`popup-content.php?${query}`)
-                                    .then(res => res.text())
-                                    .then(html => {
-                                        new mapboxgl.Popup({
-                                                maxWidth: '720px'
-                                            })
-                                            .setLngLat(e.lngLat)
-                                            .setHTML(html)
-                                            .addTo(map);
-                                    });
-                            });
->>>>>>> 4761b1a21f631ca786d6b310429f4e912c6bd217
                         });
                 }
             }
@@ -834,35 +810,13 @@
                     checkAndLoadData();
                 });
             });
-<<<<<<< HEAD
         })
-        document.querySelector('.mapPageBtn').addEventListener('click', () => {
-            if (!navigator.geolocation) {
-                alert('❌ 您的瀏覽器不支援地理定位');
-                return;
-            }
+        document.querySelector('.searchBtn').addEventListener('click', function () {
 
-            navigator.geolocation.getCurrentPosition(position => {
-                const lng = position.coords.longitude;
-                const lat = position.coords.latitude;
-
-                // 地圖飛過去定位
-                map.flyTo({
-                    center: [lng, lat],
-                    zoom: 16,
-                    speed: 1.2,
-                    curve: 1
-                });
-
-                // 在使用者位置加一個 marker
-                new mapboxgl.Marker({ color: 'blue' })
-                    .setLngLat([lng, lat])
-                    .setPopup(new mapboxgl.Popup().setText("您現在的位置"))
-                    .addTo(map);
-            }, err => {
-                alert('⚠️ 定位失敗：' + err.message);
-            });
         });
+
+
+
 
         function toggleFilterPanel() {
             const panel = document.getElementById('filterPanel');
@@ -909,9 +863,29 @@
 
 
 
-=======
+    </script>
+    <script>
+        // ✅ 把定位功能放在這裡才會每次都生效
+        document.querySelector('.mapPageBtn').addEventListener('click', () => {
+            if (!navigator.geolocation) {
+                alert('❌ 您的瀏覽器不支援地理定位');
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(position => {
+                const lng = position.coords.longitude;
+                const lat = position.coords.latitude;
+
+                map.flyTo({ center: [lng, lat], zoom: 16, speed: 1.2 });
+
+                new mapboxgl.Marker({ color: 'blue' })
+                    .setLngLat([lng, lat])
+                    .setPopup(new mapboxgl.Popup().setText("📍 您現在的位置"))
+                    .addTo(map);
+            }, err => {
+                alert('⚠️ 定位失敗：' + err.message);
+            });
         });
->>>>>>> 4761b1a21f631ca786d6b310429f4e912c6bd217
     </script>
 
 </body>
