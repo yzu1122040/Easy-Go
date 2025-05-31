@@ -3,526 +3,375 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"></script>
-  <link href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css" rel="stylesheet" />
+  
   <title>Main page</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
-      background-color: #efefef;
+      margin: 0;
+      background: linear-gradient(to bottom, #f7f8f8, #e6e6e6);
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* 地圖在最底層鋪滿全螢幕 */
-    #map {
+    .content-box {
+      background: rgba(255, 251, 243, 0.54);
+      /* 半透明白底 */
+      backdrop-filter: blur(12px);
+      /* 背景模糊 */
+      -webkit-backdrop-filter: blur(12px);
+      /* Safari 相容 */
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      max-width: 800px;
+      width: 90%;
+      margin: auto;
+      text-align: center;
+      z-index: 8;
+    }
+
+
+    h1 {
+      font-size: 2.2em;
+      color: #678d87;
+      margin-bottom: 20px;
+      text-align: center;
+      z-index: 5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      width: 90%;
+      max-width: 800px;
+      padding: 20px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      z-index: 5;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    .card h3 {
+      color: #f77d4f;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.95em;
+      color: #555;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 0.9em;
+      color: #666;
+    }
+
+    .footer a {
+      color: #678d87;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+   .prompt-text {
+  position: absolute;
+  top: 45%;              /* ⬅️ 原本是 30%，這裡往上提 */
+  left: 90%;
+  transform: translate(-50%, -50%);
+  font-size: 15em;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: 99;
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.65);;
+    }
+
+.prompt-img {
+  position: absolute;
+  top: 10dvh;
+  left: 40dvh;
+  transform: translate(-50%, 50%) rotate(-35deg);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  z-index: 10;
+  pointer-events: none;
+  height: 12dvh; /* 可依需要調整圖片大小 */
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -350px;
+      width: 350px;
+      height: 100%;
+      background-color: #fff;
+      box-shadow: -2px 0 5px rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      transition: right 0.3s ease;
+      overflow-y: auto;
+      z-index: 1000;
+    }
+
+    .sidebar.open {
+      right: 0;
+    }
+
+    .message {
+      background: #f4f4f4;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+    }
+
+    .message .reply {
+      margin-left: 10px;
+      padding-left: 10px;
+      border-left: 2px solid #ccc;
+      margin-top: 5px;
+    }
+
+    .message button {
+      margin-left: 5px;
+      font-size: 0.8em;
+    }
+
+    .sidebar input,
+    .sidebar textarea {
+      width: 100%;
+      margin-top: 10px;
+      padding: 8px;
+      font-size: 1em;
+    }
+
+    .sidebar button {
+      margin-top: 10px;
+      background: #f77d4f;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .enter-map-hint {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2.5em;
+      color: white;
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+      z-index: 5;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('photo/indeximage.png') center/cover no-repeat;
+      filter: blur(5px) brightness(0.8);
+      transition: filter 0.5s ease;
+      z-index: 0;
+    }
+
+
+    .background-hover-area {
       position: fixed;
       top: 0;
       left: 0;
       width: 100vw;
       height: 100vh;
-      z-index: 0;
+      z-index: 2;
+      cursor: pointer;
     }
 
-    /* 頂部 header 固定 + 內容可縮放 */
-    header {
+    .overlay-dark {
       position: fixed;
       top: 0;
       left: 0;
       width: 100vw;
-      z-index: 2;
-    }
-
-    .search-container {
-      background-color: white;
-      width: 100%;
-      height: 12vh;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: fixed;
-      top: 0;
-      z-index: 3;
-      padding: 3vh;
-    }
-
-    .search-container-left {
-      display: flex;
-      align-items: center;
-      gap: 18vh;
-    }
-
-    .search-container-left img {
-      width: 20vw;
-      /* 根據螢幕寬度調整大小 */
-      max-width: 200px;
-      /* 限制最大寬度，避免太大 */
-      height: auto;
-      object-fit: contain;
-    }
-
-    .search-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .search-input {
-      width: 50vw;
-      max-width: 400px;
-      height: 7vh;
-      padding: 8px 12px;
-      font-size: 1rem;
-      border: none;
-      background-color: #d9d9d9;
-    }
-
-    .searchBtn {
-      height: 7vh;
-      width: 7vh;
-      background-color: #678d87;
-      border: none;
-    }
-
-    .searchBtn img {
-      height: 5vh;
-      width: auto;
-    }
-
-    .settingBtn {
-      margin-left: 3vh;
-      background-color: white;
-      border: none;
-    }
-
-    .settingBtn img {
-      height: 7vh;
-      width: auto;
-    }
-
-
-    .slogan {
-      color: #678d87;
-      margin-right: 15vh;
-    }
-
-    .logo-container {
-      position: fixed;
-      bottom: 0;
-      background-color: #7e9c97;
-      width: 100%;
-      height: 12vh;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      z-index: 2;
-    }
-
-    .logo-container button {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .logo-container button::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.8);
+      height: 100vh;
+      background-color:rgba(125, 124, 124, 0.47);
       opacity: 0;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.4s;
+      z-index: 3;
       pointer-events: none;
     }
 
-    .logo-container button.active::after {
+    .map-text {
+      position: fixed;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3em;
+      color: white;
+      opacity: 0;
+      transition: opacity 0.4s;
+      z-index: 4;
+      pointer-events: none;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .background-hover-area:hover~.overlay-dark,
+    .background-hover-area:hover~.map-text {
       opacity: 1;
+      
+    }
+    .background-hover-area:hover ~ .prompt-text {
+  opacity: 1;
+}
+ .background-hover-area:hover ~ .prompt-img {
+  opacity: 1;
     }
 
-    .logo-container img {
-      width: 8%;
-      height: auto;
-    }
-
-    .searchPageBtn,
-    .mapPageBtn,
-    .reportPageBtn,
-    .introPageBtn {
-      background-color: #7e9c97;
+.sidebar button {
+      margin-top: 10px;
+      background: #f77d4f;
+      color: white;
       border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
     }
 
-    .searchPageBtn img,
-    .mapPageBtn img,
-    .reportPageBtn img,
-    .introPageBtn img {
-      width: 30%;
-      height: auto;
+    .sidebar textarea {
+      width: 100%;
+      margin-top: 10px;
+      padding: 8px;
+      font-size: 1em;
     }
+
+.sidebar.sidebar-hidden {
+  display: none; /* 隱藏不佔位 */
+}
+
+
   </style>
 </head>
 
 <body>
-  <div id="map"></div>
-  <header>
-    <div class="search-container">
-      <div class="search-container-left">
-        <a href="./index.php">
-          <img src="./photo/Easy Go(小).png">
-        </a>
-        <div class="search-box">
-          <input type="text" class="search-input" placeholder="搜尋地點或地址" />
-          <button class="searchBtn">
-            <img src="./icon/search.png">
-          </button>
-          <button class="settingBtn">
-            <img src="./icon/settingbar.png">
-          </button>
+  <div class="background"></div>
+  <div class="background-hover-area" onclick="location.href='map.php'"></div>
+  <div class="overlay-dark"></div>
+   <div class="prompt-text">》</div>
+  <img src="./photo/Easy Go(小).png" class="prompt-img" alt="Easy GO!">
+  <div class="content-box">
+    <h1>無障礙生活，從 Easy Go 開始！</h1>
+    <div class="grid">
+      <div class="card" onclick="location.href='tutorial.html'">
+        <h3>如何使用</h3>
+        <p>快速了解 Easy Go 的使用方式</p>
         </div>
+      <div class="card" onclick="toggleSidebar()">
+        <h3>留言牆</h3>
+        <p>歡迎留言分享你的建議與回饋</p>
       </div>
-      <h4 class="slogan">無障礙生活，從 Easy go 開始 !</h4>
     </div>
-  </header>
+    <div class="footer">
+      Powered by Easy Go 團隊｜<a href="aboutus.html">關於我們</a>
+    </div>
+  </div>
 
-  <div class="logo-container">
-    <button class="searchPageBtn" onclick="location.href='index.php'">
-      <img src="./photo/1.png">
-    </button>
-    <button class="mapPageBtn" onclick="location.href='map.php'">
-      <img src="./photo/2.png">
-    </button>
-    <button class="reportPageBtn" onclick="location.href='report.php'">
-      <img src="./photo/3.png">
-    </button>
-    <button class="introPageBtn" onclick="location.href='aboutus.html'">
-      <img src="./photo/4.png">
-    </button>
+  <div class="footer">
+    <span>Powered by Easy Go 團隊｜<a href="aboutus.html">關於我們</a></span>
+  </div>
+</div>
+  <div id="sidebar" class="sidebar sidebar-hidden">
+    <h3>留言牆</h3>
+    <div id="messageList"></div>
+    <textarea id="newMessage" placeholder="輸入留言..."></textarea>
+    <button onclick="addMessage()">新增留言</button>
   </div>
 
   <script>
-    document.querySelectorAll('.logo-container button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        // 移除其他按鈕的 active 類
-        document.querySelectorAll('.logo-container button').forEach(b => b.classList.remove('active'));
+   const sidebar = document.getElementById('sidebar');
+    let messages = [];
 
-        // 加入 active 類
-        btn.classList.add('active');
-
-        // 可選：延遲移除 active 效果
+    function toggleSidebar() {
+      if (sidebar.classList.contains('open')) {
+        sidebar.classList.remove('open');
         setTimeout(() => {
-          btn.classList.remove('active');
+          sidebar.classList.add('sidebar-hidden');
         }, 300);
-      });
-    });
-
-    mapboxgl.accessToken = 'pk.eyJ1IjoiMTEyMjA0MCIsImEiOiJjbWFtZmoyeTgwaW1xMnJxMDN5YnF6eGF5In0.sK3KTVE8nALKDgWbZJ5Alg';
-
-    const map = new mapboxgl.Map({
-      container: 'map',
-      style: 'mapbox://styles/mapbox/streets-v11',
-      center: [121.4, 25.04],
-      zoom: 14
-    });
-
-    map.on('load', () => {
-      map.getStyle().layers.forEach((layer) => {
-        // 隱藏 symbol 類別（大多是地名、商店 icon）
-        if (layer.type === 'symbol' && layer.id !== 'real-icons') {
-          map.setLayoutProperty(layer.id, 'visibility', 'none');
-        }
-      });
-
-      const icons = ['restaurant', 'shop', 'pharmacy', 'parking'];
-      let loadedImages = 0;
-
-      function checkAndLoadData() {
-        if (loadedImages === icons.length) {
-          fetch('data/taipei-taoyuan-points.geojson')
-            .then(res => res.json())
-            .then(data => {
-              const allowedIcons = ['restaurant', 'shop', 'pharmacy', 'parking'];
-
-              data.features = data.features.map(f => {
-                  const t = f.properties || {};
-                  const icon = ["restaurant", "fast_food", "cafe", "food_court"].includes(t.amenity) ? "restaurant" :
-                    (t.amenity === "pharmacy" || t.shop === "chemist") ? "pharmacy" :
-                    (t.shop) ? "shop" :
-                    (["parking", "parking_entrance"].includes(t.amenity)) ? "parking" :
-                    null;
-
-                  return {
-                    ...f,
-                    properties: {
-                      ...t,
-                      icon,
-                      name: t.name || "未命名",
-                      category: t.amenity || t.shop || "未知"
-                    }
-                  };
-                })
-                .filter(f => allowedIcons.includes(f.properties.icon)); // ✅ 這行加強限制只留下那四類
-
-
-              map.addSource('real-points', {
-                type: 'geojson',
-                data,
-                cluster: true,
-                clusterRadius: 13
-              });
-
-
-              // 👇 加入灰底背景圈圈
-              // 底色：可程式控制顏色
-              // icon 背景
-              map.addLayer({
-                id: 'icon-bg',
-                type: 'circle',
-                source: 'real-points',
-                filter: ['!', ['has', 'point_count']], // ✅ 只顯示非 cluster 的點
-                paint: {
-                  'circle-radius': 16,
-                  'circle-color': [
-                    'match',
-                    ['get', 'icon'],
-                    'restaurant', '#708090',
-                    'shop', '#708090',
-                    'pharmacy', '#708090',
-                    'parking', '#708090',
-                    '#cccccc'
-                  ],
-                  'circle-opacity': 1
-                }
-              });
-
-              // icon
-              map.addLayer({
-                id: 'real-icons',
-                type: 'symbol',
-                source: 'real-points',
-                filter: ['!', ['has', 'point_count']], // ✅ 只顯示非 cluster 的點
-                layout: {
-                  'icon-image': ['get', 'icon'],
-                  'icon-size': 0.04,
-                  'icon-allow-overlap': true,
-                  'icon-ignore-placement': true
-                }
-              });
-
-
-
-
-              console.log("✅ 地圖中所有 symbol 圖層（含 icon）：");
-              map.getStyle().layers
-                .filter(layer => layer.type === 'symbol')
-                .forEach(layer => console.log(layer.id));
-
-
-              map.on('click', 'real-icons', (e) => {
-                const p = e.features[0].properties;
-
-                new mapboxgl.Popup({
-                    maxWidth: '720px'
-                  })
-                  .setLngLat(e.lngLat)
-                  .setHTML(`
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Loading page</title>
-    <style>
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-            
-        .container {
-            max-width: 700px;
-            max-height: 700px;
-            overflow-y: auto;
-            padding: 10px;
-            box-sizing: border-box;
-        }
-
-        .information {
-            display: flex;
-            align-items: baseline;
-            gap: 8vh;
-            margin: 3vh;
-        }
-
-        .title {
-            color: #1a8f76;
-            font-size: 25px;
-        }
-
-        .addr {
-            font-size: 12px;
-            color: #898989;
-        }
-
-        .buttons {
-            gap: 2vh;
-            margin: 2vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .buttons button {
-            width: 12vh;
-            height: 12vh;
-            display: flex;
-            flex-direction: column; /* 垂直排列 */
-            justify-content: center;
-            align-items: center;
-            background-color: #d9d9d9;
-            border: none;
-            border-radius: 15px;
-            padding: 5px;
-        }
-
-        .buttons img {
-            width: 70%;
-            height: auto;
-        }
-
-        .buttons .text {
-            color: #737373;
-            font-size: 12px;
-            font-weight: bold;
-            margin-top: 1vh;
-        }
-
-        .comment-container {
-            margin: 2vh;
-        }
-
-        .comment {
-            color: #000000;
-            font-size: 20px;
-        }
-
-        ul {
-            margin: 2vh;
-        }
-        
-        .addBtn-container {
-            display: flex;
-            justify-content: flex-end;
-            margin: 2vh;
-        }
-        
-        .addBtn {
-            margin: 2vh; 
-            background-color: #f77d4f; 
-            color: white; 
-            border: none; 
-            padding: 5px 10px; 
-            border-radius: 5px;
-        }
-    </style>
-</head>
-
-<body>
-    <div class="container">
-        <div class="information">
-            <h3 class="title">${p.name}</h3>
-            <span class="addr">${p.address || '無地址資訊'}</span>
-        </div>
-        <div class="buttons">
-            <button>
-                <img src="search-icon/29.png">
-                <div class="text">坡道</div>
-            </button>
-            <button>
-                <img src="search-icon/30.png">
-                <div class="text">自動門</div>
-            </button>
-            <button>
-                <img src="search-icon/31.png">
-                <div class="text">電梯</div>
-            </button>
-            <button>
-                <img src="search-icon/32.png">
-                <div class="text">扶手</div>
-            </button>
-            <button>
-                <img src="search-icon/33.png">
-                <div class="text">無障礙廁所</div>
-            </button>
-            <button>
-                <img src="search-icon/34.png">
-                <div class="text">無障礙停車場</div>
-            </button>
-        </div>
-        <div class="comment-container">
-            <h4 class="comment">評論：</h4>
-            <ul>
-                <li>匿名1：出入方便</li>
-                <li>匿名2：尚可</li>
-            </ul>
-          </div>
-        <div class="addBtn-container">
-            <button class="addBtn">新增回饋</button>
-        </div>
-    </div>
-</body>
-
-</html>
-    `)
-                  .addTo(map);
-              });
-               const getQueryParam = (param) => {
-              const urlParams = new URLSearchParams(window.location.search);
-              return urlParams.get(param);
-            };
-
-            const newLat = parseFloat(getQueryParam('lat'));
-            const newLng = parseFloat(getQueryParam('lng'));
-            const newName = decodeURIComponent(getQueryParam('name') || '');
-if (!isNaN(newLat) && !isNaN(newLng)) {
-  const newMarker = new mapboxgl.Marker({ color: 'red' })
-    .setLngLat([newLng, newLat])
-    .addTo(map);
-
-  new mapboxgl.Popup()
-    .setLngLat([newLng, newLat])
-    .setHTML(`<strong>${newName}</strong><br>這是你剛新增的地點`)
-    .addTo(map);
-
-  map.flyTo({
-    center: [newLng, newLat],
-    zoom: 17
-  });
-}
-          });
+      } else {
+        sidebar.classList.remove('sidebar-hidden');
+        setTimeout(() => {
+          sidebar.classList.add('open');
+        }, 10);
       }
     }
 
-      icons.forEach(name => {
-        map.loadImage(`icon/${name}.png`, (err, image) => {
-          if (err) {
-            console.error(`❌ 無法載入 icon/${name}.png`, err);
-            return;
-          }
-          if (!map.hasImage(name)) {
-            map.addImage(name, image);
-          }
-          loadedImages++;
-          checkAndLoadData();
+    function renderMessages() {
+      const list = document.getElementById('messageList');
+      list.innerHTML = '';
+      messages.forEach((msg, i) => {
+        const div = document.createElement('div');
+        div.className = 'message';
+        div.innerHTML = `
+          ${msg.text}
+          <button onclick="deleteMessage(${i})">刪除</button>
+          <button onclick="replyPrompt(${i})">回覆</button>
+        `;
+        msg.replies.forEach(r => {
+          const reply = document.createElement('div');
+          reply.className = 'reply';
+          reply.innerText = r;
+          div.appendChild(reply);
         });
+        list.appendChild(div);
       });
-    });
+        }
+
+    function addMessage() {
+      const text = document.getElementById('newMessage').value.trim();
+      if (!text) return;
+      messages.push({ text, replies: [] });
+      document.getElementById('newMessage').value = '';
+      renderMessages();
+        }
+
+    function deleteMessage(i) {
+      messages.splice(i, 1);
+      renderMessages();
+    }
+
+    function replyPrompt(i) {
+      const reply = prompt("輸入回覆內容：");
+      if (reply) {
+        messages[i].replies.push(reply);
+        renderMessages();
+      }
+    }
   </script>
+
 
 </body>
 
