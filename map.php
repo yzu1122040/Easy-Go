@@ -1,12 +1,18 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+<<<<<<< HEAD
     <meta charset="utf-8">
     <title>地圖</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+=======
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+>>>>>>> 4761b1a21f631ca786d6b310429f4e912c6bd217
     <script src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"></script>
     <link href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css" rel="stylesheet" />
+    <title>Main page</title>
     <style>
         * {
             box-sizing: border-box;
@@ -406,6 +412,7 @@
                     <img src="./photo/Easy Go(小).png">
                 </a>
                 <div class="search-box">
+<<<<<<< HEAD
                     <input type="text" class="search-input" id="searchInput" placeholder="搜尋地點或地址" />
                     <button class="searchBtn">
                         <img src="./icon/search.png">
@@ -414,6 +421,15 @@
                         <img src="./icon/settingbar.png" alt="設定">
                     </button>
 
+=======
+                    <input type="text" class="search-input" placeholder="搜尋地點或地址" />
+                    <button class="searchBtn">
+                        <img src="./icon/search.png">
+                    </button>
+                    <button class="settingBtn">
+                        <img src="./icon/settingbar.png">
+                    </button>
+>>>>>>> 4761b1a21f631ca786d6b310429f4e912c6bd217
                 </div>
             </div>
             <h4 class="slogan">無障礙生活，從 Easy go 開始 !</h4>
@@ -423,6 +439,7 @@
 
         </div>
     </header>
+<<<<<<< HEAD
     <div id="filterPanel" class="hidden">
         <button class="close-btn" onclick="toggleFilterPanel()">✕</button>
 
@@ -460,6 +477,8 @@
         <button class="confirm-btn" onclick="confirmFilter()">確認</button>
     </div>
 
+=======
+>>>>>>> 4761b1a21f631ca786d6b310429f4e912c6bd217
 
     <div class="logo-container">
         <button class="searchPageBtn" onclick="location.href='index.php'">
@@ -528,6 +547,7 @@
             });
 
             function checkAndLoadData() {
+<<<<<<< HEAD
     if (loadedImages === icons.length) {
         fetch('data/taipei-taoyuan-points.geojson')
             .then(res => res.json())
@@ -536,6 +556,14 @@
                     .map(f => {
                         const t = f.properties || {};
                         let icon;
+=======
+                if (loadedImages === icons.length) {
+                    fetch('data/taipei-taoyuan-points.geojson')
+                        .then(res => res.json())
+                        .then(data => {
+
+                            const allowedIcons = ['restaurant', 'shop', 'pharmacy', 'parking'];
+>>>>>>> 4761b1a21f631ca786d6b310429f4e912c6bd217
 
                         if (["restaurant", "fast_food", "cafe", "food_court"].includes(t.amenity)) {
                             icon = "restaurant";
@@ -617,6 +645,7 @@
                                 }
                             });
 
+<<<<<<< HEAD
                             map.on('click', 'real-icons', (e) => {
                                 const p = e.features[0].properties;
                                 console.log(p); // ← 確認是否有 address
@@ -715,6 +744,73 @@
                                     .addTo(map);
                                 map.flyTo({ center: [newLng, newLat], zoom: 17 });
                             }
+=======
+                            const urlParams = new URLSearchParams(window.location.search);
+                            const highlightName = urlParams.get('highlight');
+
+                            if (highlightName) {
+                                const matchedFeature = data.features.find(f => f.properties.name === highlightName);
+                                if (matchedFeature) {
+                                    const coords = matchedFeature.geometry.coordinates;
+                                    const properties = matchedFeature.properties;
+
+                                    const query = new URLSearchParams({
+                                        data: JSON.stringify(properties)
+                                    }).toString();
+
+                                    fetch(`popup-content.php?${query}`)
+                                        .then(res => res.text())
+                                        .then(html => {
+                                            new mapboxgl.Popup({
+                                                    maxWidth: '720px'
+                                                })
+                                                .setLngLat(coords)
+                                                .setHTML(html)
+                                                .addTo(map);
+
+                                            map.flyTo({
+                                                center: coords,
+                                                zoom: 17,
+                                                speed: 0.8
+                                            });
+                                        });
+                                }
+                            }
+
+                            console.log("✅ 地圖中所有 symbol 圖層（含 icon）：");
+                            map.getStyle().layers
+                                .filter(layer => layer.type === 'symbol')
+                                .forEach(layer => console.log(layer.id));
+
+                            map.on('click', 'real-icons', (e) => {
+                                let p = e.features[0].properties;
+
+                                // 若 properties 是字串就解析
+                                if (typeof p === 'string') {
+                                    try {
+                                        p = JSON.parse(p);
+                                    } catch (error) {
+                                        console.error('❌ 無法解析 properties:', error);
+                                        return;
+                                    }
+                                }
+
+                                const query = new URLSearchParams({
+                                    data: JSON.stringify(p)
+                                }).toString();
+
+                                fetch(`popup-content.php?${query}`)
+                                    .then(res => res.text())
+                                    .then(html => {
+                                        new mapboxgl.Popup({
+                                                maxWidth: '720px'
+                                            })
+                                            .setLngLat(e.lngLat)
+                                            .setHTML(html)
+                                            .addTo(map);
+                                    });
+                            });
+>>>>>>> 4761b1a21f631ca786d6b310429f4e912c6bd217
                         });
                 }
             }
@@ -738,6 +834,7 @@
                     checkAndLoadData();
                 });
             });
+<<<<<<< HEAD
         })
         document.querySelector('.mapPageBtn').addEventListener('click', () => {
             if (!navigator.geolocation) {
@@ -812,7 +909,11 @@
 
 
 
+=======
+        });
+>>>>>>> 4761b1a21f631ca786d6b310429f4e912c6bd217
     </script>
+
 </body>
 
 </html>

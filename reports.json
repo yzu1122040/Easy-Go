@@ -231,5 +231,16 @@
         "media_path": "uploads\/1748374833_arrow_back.png",
         "is_anonymous": 0,
         "created_at": "2025-05-28 03:40:34"
+    },
+    {
+        "address": "新北市泰山區貴和里8鄰明志路三段231巷4弄4號",
+        "name": "相遇",
+        "facilities": [
+            "1"
+        ],
+        "comment": "p \r\n",
+        "media_path": "",
+        "is_anonymous": 0,
+        "created_at": "2025-05-31 11:48:41"
     }
 ]
