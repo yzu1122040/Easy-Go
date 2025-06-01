@@ -3,13 +3,26 @@
 $data = json_decode($_GET['data'] ?? '{}', true);
 $name = $data['name'] ?? '未命名';
 
+// ✅ 處理地址資訊
+$address = $data['addr:full'] ?? null;
+if (!$address) {
+    $street = $data['addr:street'] ?? '';
+    $housenumber = $data['addr:housenumber'] ?? '';
+    $address = ($street || $housenumber) ? $street . $housenumber : '無地址資訊';
+}
+
 // ✅ 開啟 SQLite DB
 $db = new SQLite3('reports.db');
 
 // ✅ 取得評論與圖片
-$stmt = $db->prepare('SELECT comment, media_path, is_anonymous, created_at, facilities FROM reports WHERE name = :name ORDER BY created_at DESC');
+$stmt = $db->prepare('SELECT comment, media_path, is_anonymous, created_at, facilities 
+                      FROM reports 
+                      WHERE name = :name AND address = :address 
+                      ORDER BY created_at DESC');
 $stmt->bindValue(':name', $name, SQLITE3_TEXT);
+$stmt->bindValue(':address', $address, SQLITE3_TEXT);
 $results = $stmt->execute();
+
 
 // ✅ 評論、圖片、設施統計初始化
 $comments = [];
@@ -29,15 +42,20 @@ while ($row = $results->fetchArray(SQLITE3_ASSOC)) {
 
     // ✅ 設施欄位為 JSON 陣列或以逗號分隔字串時處理
     $facilities = $row['facilities'] ?? [];
+
     if (is_string($facilities)) {
-        $facilities = json_decode($facilities, true);
-        if (!is_array($facilities)) {
-            $facilities = explode(',', $facilities); // fallback
+        $jsonParsed = json_decode($facilities, true);
+
+        if (is_array($jsonParsed)) {
+            $facilities = $jsonParsed;
+        } else {
+            // fallback: 用逗號分隔並清除空白與空值
+            $facilities = array_filter(array_map('trim', explode(',', $facilities)));
         }
     }
 
     foreach ($facilities as $code) {
-        $code = trim((string)$code);
+        $code = (string)trim($code);
         if (!isset($facilityCount[$code])) {
             $facilityCount[$code] = 0;
         }
@@ -46,12 +64,7 @@ while ($row = $results->fetchArray(SQLITE3_ASSOC)) {
 }
 
 // ✅ 地址處理邏輯
-$address = $data['addr:full'] ?? null;
-if (!$address) {
-    $street = $data['addr:street'] ?? '';
-    $housenumber = $data['addr:housenumber'] ?? '';
-    $address = ($street || $housenumber) ? $street . $housenumber : '無地址資訊';
-}
+
 ?>
 
 
@@ -127,6 +140,11 @@ if (!$address) {
             margin-top: 1vh;
         }
 
+        .comments {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
         .comment-container {
             margin: 2vh;
         }
@@ -138,24 +156,33 @@ if (!$address) {
         }
 
         .comment-scroll {
-            max-height: 150px;
+            max-height: 200px;
             overflow-y: auto;
-            padding-right: 10px;
+            padding-right: 15px;
             border: 1px solid #ccc;
-            border-radius: 8px;
+            border-radius: 10px;
             background-color: #f9f9f9;
+
+
         }
 
         .comment-scroll ul {
             margin: 0;
-            padding: 10px;
-            list-style-type: disc;
+            padding: 15px;
+            list-style-type: none;
         }
 
         .comment-scroll li {
             font-size: 14px;
             color: #333;
             margin-bottom: 0.5em;
+        }
+
+        .comment-item {
+            padding: 5px 0;
+            font-size: 15px;
+            color: #333;
+
         }
 
         ul {
@@ -238,7 +265,7 @@ if (!$address) {
                 <?php foreach ($facilitiesList as $code => $info): ?>
                     <?php
                     $count = $facilityCount[$code] ?? 0;
-                    $highlight = $count >= 5 ? 'style="background-color: #f77d4f !important;"' : '';
+                    $highlight = $count >= 1 ? 'style="background-color: #f77d4f !important;"' : '';
                     ?>
                     <button <?= $highlight ?>>
                         <img src="search-icon/<?= htmlspecialchars($info['img']) ?>.png">
@@ -252,15 +279,13 @@ if (!$address) {
         <div class="comment-container">
             <h4>評論：</h4>
             <div class="comment-scroll">
-                <ul>
-                    <?php if (!empty($comments)): ?>
-                        <?php foreach ($comments as $c): ?>
-                            <li><?= htmlspecialchars($c) ?></li>
-                        <?php endforeach; ?>
-                    <?php else: ?>
-                        <li>目前尚無評論</li>
-                    <?php endif; ?>
-                </ul>
+                <?php if (!empty($comments)): ?>
+                    <?php foreach ($comments as $c): ?>
+                        <div class="comment-item"><?= htmlspecialchars($c) ?></div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <div class="comment-item">目前尚無評論</div>
+                <?php endif; ?>
             </div>
 
             <div class="photo-container">

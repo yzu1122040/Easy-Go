@@ -662,22 +662,9 @@
                             }
 
                             map.on('click', 'real-icons', (e) => {
-                                const p = e.features[0].properties;
-
-
-
-                                let props;
-                                try {
-                                    props = typeof p === 'string' ? JSON.parse(p) : p;
-                                } catch (err) {
-                                    console.error('❌ properties 無法解析:', err);
-                                    return;
-                                }
-
-                                const coords = e.lngLat;
-                                const query = new URLSearchParams({
-                                    data: JSON.stringify(props)
-                                }).toString();
+                                const coords = e.features[0].geometry.coordinates;
+                                const props = e.features[0].properties;
+                                const query = 'data=' + encodeURIComponent(JSON.stringify(props));
 
                                 fetch(`popup-content.php?${query}`)
                                     .then(res => res.text())
