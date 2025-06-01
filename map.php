@@ -395,6 +395,24 @@
             width: 300%;
             height: auto;
         }
+
+        #searchSuggestions {
+
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: white;
+            border: 1px solid #ccc;
+            border-top: none;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 999;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: none;
+        }
     </style>
 </head>
 
@@ -414,6 +432,7 @@
                     <button class="settingBtn" onclick="toggleFilterPanel()">
                         <img src="./icon/settingbar.png" alt="設定">
                     </button>
+                     <ul id="searchSuggestions"></ul>
 
                 </div>
             </div>
@@ -646,8 +665,8 @@
                                         .then(res => res.text())
                                         .then(html => {
                                             new mapboxgl.Popup({
-                                                    maxWidth: '720px'
-                                                })
+                                                maxWidth: '720px'
+                                            })
                                                 .setLngLat(coords)
                                                 .setHTML(html)
                                                 .addTo(map);
@@ -670,8 +689,8 @@
                                     .then(res => res.text())
                                     .then(html => {
                                         new mapboxgl.Popup({
-                                                maxWidth: '720px'
-                                            })
+                                            maxWidth: '720px'
+                                        })
                                             .setLngLat(coords)
                                             .setHTML(html)
                                             .addTo(map);
@@ -681,7 +700,17 @@
 
 
                             // ✅ 搜尋按鈕功能保留不變（但放到資料載入完成後）
-                            document.querySelector('.searchBtn').addEventListener('click', function() {
+                            document.querySelector('.searchBtn').addEventListener('click', function () {
+                                const searchInput = document.getElementById('searchInput');
+                                searchInput.addEventListener('focus', renderSearchDropdown);
+                                searchInput.addEventListener('input', renderSearchDropdown);
+
+                                document.addEventListener('click', (e) => {
+                                    if (!searchInput.contains(e.target) && !document.getElementById('searchSuggestions').contains(e.target)) {
+                                        document.getElementById('searchSuggestions').style.display = 'none';
+                                    }
+                                });
+
                                 const keyword = document.getElementById('searchInput').value.trim();
                                 if (!keyword) return;
 
@@ -691,7 +720,7 @@
                                     return (p.name && p.name.includes(keyword)) ||
                                         (p['addr:full'] && p['addr:full'].includes(keyword)) ||
                                         (p.address && p.address.includes(keyword));
-                                });
+                                });saveSearchHistory(keyword);
 
                                 if (result) {
                                     const [lng, lat] = result.geometry.coordinates;
@@ -711,8 +740,8 @@
                                         .then(res => res.text())
                                         .then(html => {
                                             new mapboxgl.Popup({
-                                                    maxWidth: '720px'
-                                                })
+                                                maxWidth: '720px'
+                                            })
                                                 .setLngLat([lng, lat])
                                                 .setHTML(html)
                                                 .addTo(map);
@@ -793,9 +822,69 @@
                 });
             });
         })
-        document.querySelector('.searchBtn').addEventListener('click', function() {
+        document.querySelector('.searchBtn').addEventListener('click', function () {
 
         });
+
+         function saveSearchHistory(keyword) {
+    fetch('save_search.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ keyword })
+    });
+}
+
+
+            function renderSearchDropdown() {
+                const history = JSON.parse(localStorage.getItem('searchHistory')) || [];
+                const suggestionBox = document.getElementById('searchSuggestions');
+                suggestionBox.innerHTML = '';
+                if (history.length === 0) {
+                    suggestionBox.style.display = 'none';
+                    return;
+                }
+
+                history.forEach(keyword => {
+                    const li = document.createElement('li');
+                    li.style.padding = '8px 12px';
+                    li.style.display = 'flex';
+                    li.style.justifyContent = 'space-between';
+                    li.style.alignItems = 'center';
+                    li.style.cursor = 'pointer';
+                    li.style.borderBottom = '1px solid #eee';
+
+                    const span = document.createElement('span');
+                    span.textContent = keyword;
+                    span.style.flex = '1';
+
+                    const del = document.createElement('button');
+                    del.textContent = 'X';
+                    del.style.border = 'none';
+                    del.style.background = 'transparent';
+                    del.style.cursor = 'pointer';
+                    del.style.color = '#7B7B7B';
+
+                    del.onclick = (e) => {
+                        e.stopPropagation(); // 避免觸發搜尋
+                        const newHistory = history.filter(h => h !== keyword);
+                        localStorage.setItem('searchHistory', JSON.stringify(newHistory));
+                        renderSearchDropdown();
+                    };
+
+                    li.appendChild(span);
+                    li.appendChild(del);
+
+                    li.onclick = () => {
+                        document.getElementById('searchInput').value = keyword;
+                        document.querySelector('.searchBtn').click();
+                        document.getElementById('searchSuggestions').style.display = 'none';
+                    };
+
+                    suggestionBox.appendChild(li);
+                });
+
+                suggestionBox.style.display = 'block';
+            }
 
 
 
@@ -860,8 +949,8 @@
                 });
 
                 new mapboxgl.Marker({
-                        color: 'blue'
-                    })
+                    color: 'blue'
+                })
                     .setLngLat([lng, lat])
                     .setPopup(new mapboxgl.Popup().setText("📍 您現在的位置"))
                     .addTo(map);
@@ -869,6 +958,62 @@
                 alert('⚠️ 定位失敗：' + err.message);
             });
         });
+
+        function renderSearchDropdown() {
+            fetch('get_search.php')
+                .then(res => res.json())
+                .then(history => {
+                    const suggestionBox = document.getElementById('searchSuggestions');
+                    suggestionBox.innerHTML = '';
+                    if (history.length === 0) {
+                        suggestionBox.style.display = 'none';
+                        return;
+                    }
+
+                    history.forEach(keyword => {
+                        const li = document.createElement('li');
+                        li.style.padding = '8px 12px';
+                        li.style.display = 'flex';
+                        li.style.justifyContent = 'space-between';
+                        li.style.alignItems = 'center';
+                        li.style.cursor = 'pointer';
+                        li.style.borderBottom = '1px solid #eee';
+
+                        const span = document.createElement('span');
+                        span.textContent = keyword;
+                        span.style.flex = '1';
+
+                        const del = document.createElement('button');
+                        del.textContent = 'X';
+                        del.style.border = 'none';
+                        del.style.background = 'transparent';
+                        del.style.cursor = 'pointer';
+                        del.style.color = '#7B7B7B';
+
+                        del.onclick = (e) => {
+                            e.stopPropagation();
+                            fetch('delete_search.php', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ keyword })
+                            }).then(renderSearchDropdown);
+                        };
+
+                        li.onclick = () => {
+                            document.getElementById('searchInput').value = keyword;
+                            document.querySelector('.searchBtn').click();
+                            document.getElementById('searchSuggestions').style.display = 'none';
+                        };
+
+                        li.appendChild(span);
+                        li.appendChild(del);
+                        suggestionBox.appendChild(li);
+                    });
+
+                    suggestionBox.style.display = 'block';
+                });
+        }
+
     </script>
 
 </body>
