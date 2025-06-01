@@ -83,7 +83,7 @@ while ($row = $results->fetchArray(SQLITE3_ASSOC)) {
         }
 
         .container {
-            max-width: 700px;
+            max-width: 820px;
             max-height: 700px;
             overflow-y: auto;
             padding: 10px;

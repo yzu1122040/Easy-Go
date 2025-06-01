@@ -429,9 +429,7 @@
                     <button class="searchBtn">
                         <img src="./icon/search.png">
                     </button>
-                    <button class="settingBtn" onclick="toggleFilterPanel()">
-                        <img src="./icon/settingbar.png" alt="設定">
-                    </button>
+                   
                      <ul id="searchSuggestions"></ul>
 
                 </div>
@@ -443,42 +441,7 @@
 
         </div>
     </header>
-    <div id="filterPanel" class="hidden">
-        <button class="close-btn" onclick="toggleFilterPanel()">✕</button>
-
-        <h3 class="panel-title">設定</h3>
-        <div class="filter-option">
-            <img src="./icon/slope.png">
-            <span>坡道</span>
-            <input type="checkbox" name="filter" value="slope">
-        </div>
-        <div class="filter-option">
-            <img src="./icon/door.png">
-            <span>自動門</span>
-            <input type="checkbox" name="filter" value="door">
-        </div>
-        <div class="filter-option">
-            <img src="./icon/elevator.png">
-            <span>電梯</span>
-            <input type="checkbox" name="filter" value="elevator">
-        </div>
-        <div class="filter-option">
-            <img src="./icon/handrail.png">
-            <span>扶手</span>
-            <input type="checkbox" name="filter" value="handrail">
-        </div>
-        <div class="filter-option">
-            <img src="./icon/toilet.png">
-            <span>無障礙廁所</span>
-            <input type="checkbox" name="filter" value="toilet">
-        </div>
-        <div class="filter-option">
-            <img src="./icon/parking_setting.png">
-            <span>無障礙停車位</span>
-            <input type="checkbox" name="filter" value="parking">
-        </div>
-        <button class="confirm-btn" onclick="confirmFilter()">確認</button>
-    </div>
+    
 
 
     <div class="logo-container">
@@ -665,7 +628,7 @@
                                         .then(res => res.text())
                                         .then(html => {
                                             new mapboxgl.Popup({
-                                                maxWidth: '720px'
+                                                maxWidth: '820px'
                                             })
                                                 .setLngLat(coords)
                                                 .setHTML(html)
@@ -689,7 +652,7 @@
                                     .then(res => res.text())
                                     .then(html => {
                                         new mapboxgl.Popup({
-                                            maxWidth: '720px'
+                                            maxWidth: '820px'
                                         })
                                             .setLngLat(coords)
                                             .setHTML(html)
@@ -740,7 +703,7 @@
                                         .then(res => res.text())
                                         .then(html => {
                                             new mapboxgl.Popup({
-                                                maxWidth: '720px'
+                                                maxWidth: '820px'
                                             })
                                                 .setLngLat([lng, lat])
                                                 .setHTML(html)
