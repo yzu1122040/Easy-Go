@@ -23,7 +23,7 @@
             overflow-x: hidden;
         }
 
-        /* 地圖在最底層鋪滿全螢幕 */
+        
         #map {
             position: fixed;
             top: 0;
@@ -33,7 +33,7 @@
             z-index: 0;
         }
 
-        /* 頂部 header 固定 + 內容可縮放 */
+        
         header {
             position: fixed;
             top: 0;
@@ -62,10 +62,8 @@
         }
 
         .search-container-left img {
-            width: 20vw;
-            /* 根據螢幕寬度調整大小 */
+            width: 20vw;      
             max-width: 200px;
-            /* 限制最大寬度，避免太大 */
             height: auto;
             object-fit: contain;
         }
@@ -209,7 +207,6 @@
             height: 12vh;
             display: flex;
             flex-direction: column;
-            /* 垂直排列 */
             justify-content: center;
             align-items: center;
             background-color: #d9d9d9;
@@ -538,12 +535,12 @@
                                     } else if (t.shop && (!t.amenity || !t.amenity.includes("parking"))) {
                                         icon = "shop";
                                     } else if (t.amenity && t.amenity.includes("parking")) {
-                                        return null; // 過濾掉包含 parking 的項目
+                                        return null; 
                                     } else {
-                                        icon = "default"; // fallback
+                                        icon = "default"; 
                                     }
 
-                                    // 組合地址
+                                
                                     const addressParts = [
                                         t['addr:country'] || '',
                                         t['addr:city'] || '',
@@ -605,8 +602,8 @@
                                 layout: {
                                     'icon-image': [
                                         'coalesce',
-                                        ['image', ['get', 'icon']], // 先找指定的 icon
-                                        'default' // 找不到就 fallback
+                                        ['image', ['get', 'icon']], 
+                                        'default' 
                                     ],
                                     'icon-size': 0.04,
                                     'icon-allow-overlap': true,
@@ -665,7 +662,7 @@
                             });
 
 
-                            // ✅ 搜尋按鈕功能保留不變（但放到資料載入完成後）
+                            
                             document.querySelector('.searchBtn').addEventListener('click', function () {
                                 const searchInput = document.getElementById('searchInput');
                                 searchInput.addEventListener('focus', renderSearchDropdown);
@@ -680,7 +677,7 @@
                                 const keyword = document.getElementById('searchInput').value.trim();
                                 if (!keyword) return;
 
-                                // 找出符合關鍵字的地標
+                                
                                 const result = allFeatures.find(f => {
                                     const p = f.properties;
                                     return (p.name && p.name.includes(keyword)) ||
@@ -697,7 +694,7 @@
                                         zoom: 17
                                     });
 
-                                    // 使用 popup-content.php 動態載入內容
+                                    
                                     const query = new URLSearchParams({
                                         data: JSON.stringify(p)
                                     }).toString();
@@ -717,7 +714,7 @@
 
 
                                 } else {
-                                    // 2. fallback → 使用 Geocoding API 搜外部地址
+                                    
                                     const accessToken = mapboxgl.accessToken;
                                     const encodedKeyword = encodeURIComponent(keyword);
                                     fetch(`https://api.mapbox.com/geocoding/v5/mapbox.places/${encodedKeyword}.json?access_token=${accessToken}&language=zh-Hant`)
@@ -736,7 +733,7 @@
                                                     .setHTML(`<strong>${placeName}</strong>`)
                                                     .addTo(map);
 
-                                                // 如果 Mapbox 無法搜尋成功，就改用 Google Maps Geocoding API
+                                                
                                                 const googleGeocoder = new google.maps.Geocoder();
                                                 googleGeocoder.geocode({ address: keyword }, (results, status) => {
                                                     if (status === 'OK' && results.length > 0) {
@@ -761,7 +758,7 @@
                             });
 
 
-                            // ✅ URL 自動定位支援
+                            
                             const getQueryParam = (param) => new URLSearchParams(window.location.search).get(param);
                             const newLat = parseFloat(getQueryParam('lat'));
                             const newLng = parseFloat(getQueryParam('lng'));
@@ -792,7 +789,7 @@
                             map.addImage(name, image);
                         }
                     } else {
-                        // 載入失敗就使用 default.png
+                      
                         map.loadImage('icon/default.png', (fallbackErr, fallbackImg) => {
                             if (!fallbackErr && fallbackImg && !map.hasImage(name)) {
                                 map.addImage(name, fallbackImg);
@@ -848,7 +845,7 @@
                 del.style.color = '#7B7B7B';
 
                 del.onclick = (e) => {
-                    e.stopPropagation(); // 避免觸發搜尋
+                    e.stopPropagation(); 
                     const newHistory = history.filter(h => h !== keyword);
                     localStorage.setItem('searchHistory', JSON.stringify(newHistory));
                     renderSearchDropdown();
@@ -881,10 +878,6 @@
             const checked = [...document.querySelectorAll('input[name="filter"]:checked')].map(e => e.value);
             console.log('✅ 選擇的項目：', checked);
 
-            // ✅ 可在這裡套用你的地圖 icon 過濾邏輯
-            // 範例：filterMarkersByCategory(checked);
-
-            // 隱藏面板
             toggleFilterPanel();
         }
 
@@ -903,7 +896,6 @@
                     el.classList.add('active');
                 }
 
-                // ✅ 更新地圖過濾
                 map.setFilter('real-icons', ['in', ['get', 'icon'],
                     ['literal', Array.from(activeFilters)]
                 ]);
@@ -914,7 +906,7 @@
         });
     </script>
     <script>
-        // ✅ 把定位功能放在這裡才會每次都生效
+
         document.querySelector('.mapPageBtn').addEventListener('click', () => {
             if (!navigator.geolocation) {
                 alert('❌ 您的瀏覽器不支援地理定位');

@@ -17,7 +17,6 @@
             overflow-x: hidden;
         }
 
-        /* 頂部 header 固定 + 內容可縮放 */
         header {
             position: fixed;
             top: 0;
@@ -41,9 +40,7 @@
 
         .container img {
             width: 20vw;
-            /* 根據螢幕寬度調整大小 */
             max-width: 200px;
-            /* 限制最大寬度，避免太大 */
             height: auto;
             object-fit: contain;
         }
@@ -55,7 +52,6 @@
 
         .main-content {
             padding-top: 12vh;
-            /* 同 header 高度 */
         }
 
         .photo-text-block {
@@ -76,11 +72,8 @@
         .photo2-content {
             width: 40%;
             max-width: 600px;
-            /* 最大寬度，避免太長 */
             height: auto;
-            /* 高度依內容自動調整 */
             max-height: 300px;
-            /* 如果你要限制最大高度 */
             font-size: 1.2rem;
             color: #333;
             line-height: 1.5;
@@ -196,13 +189,10 @@
     <script>
         document.querySelectorAll('.logo-container button').forEach(btn => {
             btn.addEventListener('click', () => {
-                // 移除其他按鈕的 active 類
                 document.querySelectorAll('.logo-container button').forEach(b => b.classList.remove('active'));
 
-                // 加入 active 類
                 btn.classList.add('active');
 
-                // 可選：延遲移除 active 效果
                 setTimeout(() => {
                     btn.classList.remove('active');
                 }, 300);

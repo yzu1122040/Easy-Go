@@ -8,7 +8,6 @@ if (isset($_GET['success']) && $_GET['success'] == 1): ?>
 $db = new PDO('sqlite:reports.db');
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-// 建立資料表（只建立一次）
 $db->exec("CREATE TABLE IF NOT EXISTS reports (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     address TEXT NOT NULL,
@@ -38,7 +37,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     return $facilityMap[$code] ?? "未知設施($code)";
   }, $facilityCodes);
 
-  // 處理檔案上傳
   $fileName = "";
   $uploadedFilePath = "";
   if (isset($_FILES["media"]) && $_FILES["media"]["error"] === 0) {
@@ -54,7 +52,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     move_uploaded_file($_FILES["media"]["tmp_name"], $uploadedFilePath);
   }
 
-  // ✅ 將資料寫入 SQLite
   try {
     $db = new PDO('sqlite:reports.db');
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -78,7 +75,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     echo "<script>alert('❌ 資料儲存失敗：" . $e->getMessage() . "');</script>";
   }
 
-  // ✅ 顯示結果
   echo "<h3>✅ 已收到資料：</h3>";
   echo "📍 地址：$address<br>";
   echo "🏗️ 設施：" . implode(", ", $facilityNames) . "<br>";
@@ -450,20 +446,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   <script>
     document.querySelectorAll('.logo-container button').forEach(btn => {
       btn.addEventListener('click', () => {
-        // 移除其他按鈕的 active 類
         document.querySelectorAll('.logo-container button').forEach(b => b.classList.remove('active'));
 
-        // 加入 active 類
         btn.classList.add('active');
 
-        // 可選：延遲移除 active 效果
         setTimeout(() => {
           btn.classList.remove('active');
         }, 300);
       });
     });
 
-    const selectedValues = new Set(); // 儲存多個被選值
+    const selectedValues = new Set(); 
 
     document.querySelectorAll('.circle-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -471,7 +464,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         const group = btn.closest('.facility-group');
         const facilityBtn = group.querySelector('.facility-btn');
 
-        // 切換選取狀態
+    
         if (btn.classList.contains('selected')) {
           btn.classList.remove('selected');
           facilityBtn.classList.remove('selected');
@@ -482,7 +475,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
           selectedValues.add(value);
         }
 
-        // 更新隱藏欄位值（用逗號分隔）
+      
         document.getElementById('circleChoice').value = Array.from(selectedValues).join(',');
       });
     });

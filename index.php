@@ -21,11 +21,8 @@
 
     .content-box {
       background: rgba(255, 251, 243, 0.54);
-      /* 半透明白底 */
       backdrop-filter: blur(12px);
-      /* 背景模糊 */
       -webkit-backdrop-filter: blur(12px);
-      /* Safari 相容 */
       border-radius: 20px;
       padding: 30px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
@@ -98,7 +95,6 @@
     .prompt-text {
       position: absolute;
       top: 45%;
-      /* ⬅️ 原本是 30%，這裡往上提 */
       left: 90%;
       transform: translate(-50%, -50%);
       font-size: 15em;
@@ -121,7 +117,6 @@
       z-index: 10;
       pointer-events: none;
       height: 12dvh;
-      /* 可依需要調整圖片大小 */
       filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
     }
 
@@ -338,7 +333,7 @@
 
     function getTimeString() {
       const now = new Date();
-      return now.toLocaleString(); // 顯示本地時間
+      return now.toLocaleString(); 
     }
 
 
@@ -356,10 +351,10 @@
         .then(res => res.json())
         .then(data => {
           if (data.success) {
-            document.getElementById('newMessage').value = '';  // 清空留言框
-            loadMessages();  // 重新載入留言
+            document.getElementById('newMessage').value = ''; 
+            loadMessages();  
           } else {
-            alert(data.message);  // 顯示錯誤訊息
+            alert(data.message);  
           }
         });
     }
@@ -417,9 +412,9 @@
         .then(res => res.json())
         .then(data => {
           if (data.success) {
-            loadMessages();  // 重新載入留言
+            loadMessages(); 
           } else {
-            alert(data.message);  // 顯示錯誤訊息
+            alert(data.message); 
           }
         });
     }
@@ -430,7 +425,6 @@
       replyDiv.style.display = replyDiv.style.display === 'none' ? 'block' : 'none';
     }
 
-    // 新增回覆
     function submitReply(messageId) {
       const replyText = document.getElementById(`replyInput-${messageId}`).value.trim();
       if (!replyText) return alert("請輸入回覆");
@@ -443,14 +437,13 @@
         .then(res => res.json())
         .then(data => {
           if (data.success) {
-            loadMessages();  // 重新載入留言
+            loadMessages();  
           } else {
-            alert(data.message);  // 顯示錯誤訊息
+            alert(data.message);  
           }
         });
     }
 
-    // 頁面載入時顯示留言
     window.onload = loadMessages;
 
   </script>

@@ -1,9 +1,6 @@
 <?php
-// ✅ 修正語法錯誤
 $data = json_decode($_GET['data'] ?? '{}', true);
 $name = $data['name'] ?? '未命名';
-
-// ✅ 處理地址資訊
 $address = $data['addr:full'] ?? null;
 if (!$address) {
     $street = $data['addr:street'] ?? '';
@@ -11,10 +8,10 @@ if (!$address) {
     $address = ($street || $housenumber) ? $street . $housenumber : '無地址資訊';
 }
 
-// ✅ 開啟 SQLite DB
+
 $db = new SQLite3('reports.db');
 
-// ✅ 取得評論與圖片
+
 $stmt = $db->prepare('SELECT comment, media_path, is_anonymous, created_at, facilities 
                       FROM reports 
                       WHERE name = :name AND address = :address 
@@ -24,12 +21,11 @@ $stmt->bindValue(':address', $address, SQLITE3_TEXT);
 $results = $stmt->execute();
 
 
-// ✅ 評論、圖片、設施統計初始化
 $comments = [];
 $images = [];
 $facilityCount = [];
 
-// ✅ 整理資料
+
 while ($row = $results->fetchArray(SQLITE3_ASSOC)) {
     if (!empty($row['comment'])) {
         $prefix = $row['is_anonymous'] ? '匿名' : '使用者';
@@ -40,7 +36,6 @@ while ($row = $results->fetchArray(SQLITE3_ASSOC)) {
         $images[] = htmlspecialchars($row['media_path']);
     }
 
-    // ✅ 設施欄位為 JSON 陣列或以逗號分隔字串時處理
     $facilities = $row['facilities'] ?? [];
 
     if (is_string($facilities)) {
@@ -49,7 +44,6 @@ while ($row = $results->fetchArray(SQLITE3_ASSOC)) {
         if (is_array($jsonParsed)) {
             $facilities = $jsonParsed;
         } else {
-            // fallback: 用逗號分隔並清除空白與空值
             $facilities = array_filter(array_map('trim', explode(',', $facilities)));
         }
     }
@@ -63,7 +57,6 @@ while ($row = $results->fetchArray(SQLITE3_ASSOC)) {
     }
 }
 
-// ✅ 地址處理邏輯
 
 ?>
 

@@ -8,7 +8,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $facilityCodes = isset($_POST["circleChoice"]) ? explode(",", $_POST["circleChoice"]) : [];
     $is_anonymous = isset($_POST["anonymous"]) ? 1 : 0;
 
-    // 設施代碼對應名稱
     $facilityMap = [
         "1" => "坡道",
         "2" => "自動門",
@@ -18,14 +17,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         "6" => "無障礙停車場"
     ];
 
-    // 轉換代碼為名稱
     $facilityNames = array_map(function ($code) use ($facilityMap) {
         $code = trim($code);
         return $facilityMap[$code] ?? "未知設施($code)";
     }, $facilityCodes);
     $facilityCodeString = implode(",", $facilityCodes);
 
-    // 檔案上傳處理
+
     $uploadedFilePath = "";
     if (isset($_FILES["media"]) && $_FILES["media"]["error"] === 0) {
         $uploadDir = "uploads/";
@@ -57,7 +55,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 
-    // 使用 PDO 寫入 SQLite
+
     $dbFile = __DIR__ . "/reports.db";
     try {
         $db = new PDO("sqlite:$dbFile");
@@ -65,7 +63,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         try {
             $db->exec("ALTER TABLE reports ADD COLUMN name TEXT");
         } catch (PDOException $e) {
-            // 欄位已存在，忽略
+ 
         }
         $db->exec("CREATE TABLE IF NOT EXISTS reports (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -118,7 +116,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         die("❌ 無法寫入 reports.json");
     }
 
-    // 用 session 儲存提示訊息，然後跳轉回 index.php
+
     $_SESSION['msg'] = "✅ 資料提交成功！地址：$address，地點：$placeName，設施：" . implode(", ", $facilityNames);
     header("Location: map.php?highlight=" . urlencode($placeName));
     exit;
