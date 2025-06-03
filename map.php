@@ -6,6 +6,9 @@
     <title>地圖</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"></script>
+    <script
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAGz1xj4ZYmPFOIn8-aQMOvRVogsNH1eS0&libraries=places"></script>
+
     <link href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css" rel="stylesheet" />
     <title>Main page</title>
     <style>
@@ -429,8 +432,8 @@
                     <button class="searchBtn">
                         <img src="./icon/search.png">
                     </button>
-                   
-                     <ul id="searchSuggestions"></ul>
+
+                    <ul id="searchSuggestions"></ul>
 
                 </div>
             </div>
@@ -441,7 +444,7 @@
 
         </div>
     </header>
-    
+
 
 
     <div class="logo-container">
@@ -683,7 +686,7 @@
                                     return (p.name && p.name.includes(keyword)) ||
                                         (p['addr:full'] && p['addr:full'].includes(keyword)) ||
                                         (p.address && p.address.includes(keyword));
-                                });saveSearchHistory(keyword);
+                                }); saveSearchHistory(keyword);
 
                                 if (result) {
                                     const [lng, lat] = result.geometry.coordinates;
@@ -732,6 +735,23 @@
                                                     .setLngLat([lng, lat])
                                                     .setHTML(`<strong>${placeName}</strong>`)
                                                     .addTo(map);
+
+                                                // 如果 Mapbox 無法搜尋成功，就改用 Google Maps Geocoding API
+                                                const googleGeocoder = new google.maps.Geocoder();
+                                                googleGeocoder.geocode({ address: keyword }, (results, status) => {
+                                                    if (status === 'OK' && results.length > 0) {
+                                                        const location = results[0].geometry.location;
+                                                        const lat = location.lat();
+                                                        const lng = location.lng();
+                                                        const placeName = results[0].formatted_address;
+
+                                                        map.flyTo({ center: [lng, lat], zoom: 17 });
+                                                        new mapboxgl.Popup()
+                                                            .setLngLat([lng, lat])
+                                                            .setHTML(`<strong>${placeName}</strong>`)
+                                                            .addTo(map);
+                                                    }
+                                                });
                                             } else {
                                                 alert("❌ 找不到符合的地址");
                                             }
@@ -789,65 +809,65 @@
 
         });
 
-         function saveSearchHistory(keyword) {
-    fetch('save_search.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ keyword })
-    });
-}
+        function saveSearchHistory(keyword) {
+            fetch('save_search.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ keyword })
+            });
+        }
 
 
-            function renderSearchDropdown() {
-                const history = JSON.parse(localStorage.getItem('searchHistory')) || [];
-                const suggestionBox = document.getElementById('searchSuggestions');
-                suggestionBox.innerHTML = '';
-                if (history.length === 0) {
-                    suggestionBox.style.display = 'none';
-                    return;
-                }
-
-                history.forEach(keyword => {
-                    const li = document.createElement('li');
-                    li.style.padding = '8px 12px';
-                    li.style.display = 'flex';
-                    li.style.justifyContent = 'space-between';
-                    li.style.alignItems = 'center';
-                    li.style.cursor = 'pointer';
-                    li.style.borderBottom = '1px solid #eee';
-
-                    const span = document.createElement('span');
-                    span.textContent = keyword;
-                    span.style.flex = '1';
-
-                    const del = document.createElement('button');
-                    del.textContent = 'X';
-                    del.style.border = 'none';
-                    del.style.background = 'transparent';
-                    del.style.cursor = 'pointer';
-                    del.style.color = '#7B7B7B';
-
-                    del.onclick = (e) => {
-                        e.stopPropagation(); // 避免觸發搜尋
-                        const newHistory = history.filter(h => h !== keyword);
-                        localStorage.setItem('searchHistory', JSON.stringify(newHistory));
-                        renderSearchDropdown();
-                    };
-
-                    li.appendChild(span);
-                    li.appendChild(del);
-
-                    li.onclick = () => {
-                        document.getElementById('searchInput').value = keyword;
-                        document.querySelector('.searchBtn').click();
-                        document.getElementById('searchSuggestions').style.display = 'none';
-                    };
-
-                    suggestionBox.appendChild(li);
-                });
-
-                suggestionBox.style.display = 'block';
+        function renderSearchDropdown() {
+            const history = JSON.parse(localStorage.getItem('searchHistory')) || [];
+            const suggestionBox = document.getElementById('searchSuggestions');
+            suggestionBox.innerHTML = '';
+            if (history.length === 0) {
+                suggestionBox.style.display = 'none';
+                return;
             }
+
+            history.forEach(keyword => {
+                const li = document.createElement('li');
+                li.style.padding = '8px 12px';
+                li.style.display = 'flex';
+                li.style.justifyContent = 'space-between';
+                li.style.alignItems = 'center';
+                li.style.cursor = 'pointer';
+                li.style.borderBottom = '1px solid #eee';
+
+                const span = document.createElement('span');
+                span.textContent = keyword;
+                span.style.flex = '1';
+
+                const del = document.createElement('button');
+                del.textContent = 'X';
+                del.style.border = 'none';
+                del.style.background = 'transparent';
+                del.style.cursor = 'pointer';
+                del.style.color = '#7B7B7B';
+
+                del.onclick = (e) => {
+                    e.stopPropagation(); // 避免觸發搜尋
+                    const newHistory = history.filter(h => h !== keyword);
+                    localStorage.setItem('searchHistory', JSON.stringify(newHistory));
+                    renderSearchDropdown();
+                };
+
+                li.appendChild(span);
+                li.appendChild(del);
+
+                li.onclick = () => {
+                    document.getElementById('searchInput').value = keyword;
+                    document.querySelector('.searchBtn').click();
+                    document.getElementById('searchSuggestions').style.display = 'none';
+                };
+
+                suggestionBox.appendChild(li);
+            });
+
+            suggestionBox.style.display = 'block';
+        }
 
 
 
