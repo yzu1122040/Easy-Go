@@ -22,26 +22,7 @@ Easy Go 是團隊開發的 Web 地圖原型，讓使用者搜尋地點、查看�
 
 ## 系統架構
 
-```mermaid
-flowchart TD
-    App["Easy Go"] --> Pages["網站頁面"]
-    Pages --> Home["首頁與留言牆"]
-    Pages --> Map["地圖搜尋頁"]
-    Pages --> Report["設施體驗表單"]
-    Pages --> About["關於我們"]
-
-    Home --> Msg["PHP 留言 API"]
-    Msg --> Reports["SQLite reports.db"]
-    Report --> Submit["PHP 回報處理"]
-    Submit --> Reports
-
-    Map --> MapServices["地圖資料與服務"]
-    MapServices --> Points["GeoJSON 設施點位"]
-    MapServices --> Geocode["Mapbox／Google Maps 地址查詢"]
-    MapServices --> Geo["瀏覽器 Geolocation API"]
-    MapServices --> History["PHP 搜尋紀錄 API"]
-    History --> SearchDB["SQLite db.db"]
-```
+![Easy Go 系統架構](easy-go-technical-architecture.svg)
 ## 負責部分
 
 我負責首頁與留言牆、地點搜尋與搜尋紀錄，以及 GeoJSON 點位顯示、設施圖示與分類篩選。
@@ -95,6 +76,7 @@ flowchart TD
 ## 使用技術
 
 HTML、CSS、JavaScript、Fetch API、PHP、SQLite、GeoJSON、Mapbox GL JS、Mapbox 與 Google Maps Geocoding API，以及瀏覽器 Geolocation API。
+
 
 
 
