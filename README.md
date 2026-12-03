@@ -22,6 +22,15 @@ Easy Go 是團隊開發的 Web 地圖原型，讓使用者搜尋地點、查看�
 
 </details>
 
+<details>
+<summary>地圖頁操作：查看設施資訊與回饋</summary>
+
+![開啟地點資訊視窗](demo-popup-facilities.png)
+
+![回饋後的設施狀態與評論](demo-popup-updated.png)
+
+</details>
+
 ## 核心功能資料流
 
 ![Easy Go 系統架構](easy-go-technical-architecture.svg)
@@ -42,17 +51,36 @@ Easy Go 是團隊開發的 Web 地圖原型，讓使用者搜尋地點、查看�
 
 </details>
 
+**新增留言前後**
+
+| 輸入「你好嗎」 | 送出後顯示於清單頂端 |
+| --- | --- |
+| ![輸入留言](demo-message-input.png) | ![新增後的留言清單](demo-message-added.png) |
+
+<details>
+<summary>刪除留言前後</summary>
+
+| 點選該筆留言的刪除按鈕 | 更新後移除該筆留言 |
+| --- | --- |
+| ![刪除前](demo-message-before-delete.png) | ![刪除後](demo-message-deleted.png) |
+
+</details>
+
 ### 地點搜尋
 
 讓使用者用店名或地址找到地點。我在 `map.php` 先用關鍵字比對已載入的 GeoJSON 點位名稱和地址。找到點位時，地圖會移到該位置並開啟地點資訊。若本地資料沒有匹配結果，就呼叫 Mapbox Geocoding API 查詢座標，再以 Google Maps Geocoding API 作為備援。
 
 **操作畫面**　搜尋「相遇」後，地圖顯示地點資訊。
 
+![搜尋「相遇」並顯示地點資訊](demo-map-search.png)
+
 ### 搜尋紀錄
 
 讓使用者回到搜尋欄時可以直接重搜常用關鍵字。`map.php` 以 JSON 把關鍵字送給 `save_search.php`，存到 SQLite 的 `db.db`。點進搜尋欄時，`get_search.php` 會回傳最多 8 個不重複的字詞。選取一筆會重新搜尋，也可以透過 `delete_search.php` 移除該字詞。
 
 **操作畫面**　搜尋欄下方顯示先前查過的「原燒」。
+
+![搜尋欄下方顯示先前查過的「原燒」](demo-map-history.png)
 
 ### GeoJSON 資料來源
 
@@ -64,10 +92,14 @@ Easy Go 是團隊開發的 Web 地圖原型，讓使用者搜尋地點、查看�
 
 **操作畫面**　右側餐飲類別關閉後，地圖更新顯示的標記。
 
+![關閉餐飲類別後更新地圖標記](demo-map-filter.png)
+
 ### 目前位置定位
 
 地圖頁透過瀏覽器的 Geolocation API 取得目前位置。使用者按下定位按鈕並允許存取位置後，`map.php` 呼叫 `navigator.geolocation.getCurrentPosition()`，取得經緯度，再用 Mapbox 移動地圖並顯示定位標記。地址搜尋使用 Mapbox 或 Google Maps 的地理編碼服務，兩種功能接收的資料不同。
 **操作畫面**　地圖移至目前位置並顯示藍色標記。
+
+![地圖移至目前位置並顯示藍色標記](demo-map-location.png)
 
 ## 資料庫與 API
 
@@ -78,6 +110,7 @@ Easy Go 是團隊開發的 Web 地圖原型，讓使用者搜尋地點、查看�
 ## 使用技術
 
 HTML、CSS、JavaScript、Fetch API、PHP、SQLite、GeoJSON、Mapbox GL JS、Mapbox 與 Google Maps Geocoding API，以及瀏覽器 Geolocation API。
+
 
 
 
