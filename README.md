@@ -4,6 +4,8 @@ Easy Go 是團隊開發的 Web 地圖原型，讓使用者搜尋地點、查看�
 
 ![Easy Go 整體網站架構圖](easy-go-site-architecture.png)
 
+圖中的「搜尋 API」指 PHP 搜尋紀錄 API，負責儲存、讀取與刪除關鍵字。店名或地址查詢由地圖頁另外處理。
+
 ## 頁面功能
 
 | 頁面 | 功能 |
@@ -20,7 +22,7 @@ Easy Go 是團隊開發的 Web 地圖原型，讓使用者搜尋地點、查看�
 
 </details>
 
-## 系統架構
+## 核心功能資料流
 
 ![Easy Go 系統架構](easy-go-technical-architecture.svg)
 ## 負責部分
@@ -76,6 +78,7 @@ Easy Go 是團隊開發的 Web 地圖原型，讓使用者搜尋地點、查看�
 ## 使用技術
 
 HTML、CSS、JavaScript、Fetch API、PHP、SQLite、GeoJSON、Mapbox GL JS、Mapbox 與 Google Maps Geocoding API，以及瀏覽器 Geolocation API。
+
 
 
 
