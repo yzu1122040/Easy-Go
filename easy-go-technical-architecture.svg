@@ -1,13 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 470" role="img" aria-labelledby="title desc">
-<title id="title">Easy Go 系統架構</title><desc id="desc">地圖搜尋頁先以單線向下接到水平線，再向下分為 GeoJSON、地址查詢、定位與搜尋紀錄四個方格。</desc>
-<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#47635d"/></marker></defs>
-<rect width="1040" height="470" fill="#fff"/>
-<g fill="none" stroke="#47635d" stroke-width="2">
-<path d="M143 74V111" marker-end="url(#a)"/>
-<path d="M897 74V111" marker-end="url(#a)"/><path d="M897 160V174" marker-end="url(#a)"/><path d="M903 359V399" marker-end="url(#a)"/><path d="M143 160V239H512"/><path d="M528 239H712V197H740" marker-end="url(#a)"/>
-<path d="M520 74V265 M137 265H903"/>
-<path d="M137 265V302 M392 265V302 M648 265V302 M903 265V302" marker-end="url(#a)"/>
-</g>
-<g><rect x="34" y="25" width="218" height="49" rx="5" fill="#e4f1ed" stroke="#6c9188" stroke-width="1.5"/><text x="143" y="55.5" fill="#183b34" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="17"><tspan x="143" dy="0">首頁與留言牆</tspan></text></g><g><rect x="411" y="25" width="218" height="49" rx="5" fill="#e4f1ed" stroke="#6c9188" stroke-width="1.5"/><text x="520" y="55.5" fill="#183b34" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="17"><tspan x="520" dy="0">地圖搜尋頁</tspan></text></g><g><rect x="788" y="25" width="218" height="49" rx="5" fill="#e4f1ed" stroke="#6c9188" stroke-width="1.5"/><text x="897" y="55.5" fill="#183b34" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="17"><tspan x="897" dy="0">設施體驗表單</tspan></text></g><g><rect x="34" y="111" width="218" height="49" rx="5" fill="#f6faf9" stroke="#6c9188" stroke-width="1.5"/><text x="143" y="141.5" fill="#183b34" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="17"><tspan x="143" dy="0">PHP 留言 API</tspan></text></g><g><rect x="788" y="111" width="218" height="49" rx="5" fill="#f6faf9" stroke="#6c9188" stroke-width="1.5"/><text x="897" y="141.5" fill="#183b34" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="17"><tspan x="897" dy="0">PHP 回報處理</tspan></text></g><g><rect x="740" y="174" width="266" height="47" rx="5" fill="#f6faf9" stroke="#6c9188" stroke-width="1.5"/><text x="873" y="203.5" fill="#183b34" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="17"><tspan x="873" dy="0">SQLite reports.db</tspan></text></g><g><rect x="24" y="302" width="226" height="57" rx="5" fill="#f6faf9" stroke="#6c9188" stroke-width="1.5"/><text x="137" y="336.5" fill="#183b34" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="17"><tspan x="137" dy="0">GeoJSON 設施點位</tspan></text></g><g><rect x="279" y="302" width="226" height="57" rx="5" fill="#f6faf9" stroke="#6c9188" stroke-width="1.5"/><text x="392" y="327.5" fill="#183b34" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="17"><tspan x="392" dy="0">Mapbox／Google Maps</tspan><tspan x="392" dy="21">地址查詢</tspan></text></g><g><rect x="535" y="302" width="226" height="57" rx="5" fill="#f6faf9" stroke="#6c9188" stroke-width="1.5"/><text x="648" y="336.5" fill="#183b34" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="17"><tspan x="648" dy="0">瀏覽器 Geolocation API</tspan></text></g><g><rect x="790" y="302" width="226" height="57" rx="5" fill="#f6faf9" stroke="#6c9188" stroke-width="1.5"/><text x="903" y="336.5" fill="#183b34" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="17"><tspan x="903" dy="0">PHP 搜尋紀錄 API</tspan></text></g><g><rect x="790" y="399" width="226" height="49" rx="5" fill="#f6faf9" stroke="#6c9188" stroke-width="1.5"/><text x="903" y="429.5" fill="#183b34" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="17"><tspan x="903" dy="0">SQLite db.db</tspan></text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1125 490" role="img" aria-label="Easy Go 系統架構">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#333"/></marker></defs><rect width="1125" height="490" fill="white"/>
+<path d="M109 84L109 135" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M284 84L284 135" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M109 189L109 236" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M284 189L284 236" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M109 236L196 236" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M196 236L284 236" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M196 236L196 286" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M741 84L741 230" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M473 230L650 230" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M650 230L741 230" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M741 230L831 230" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M831 230L1010 230" fill="none" stroke="#333" stroke-width="1.4"/>
+<path d="M473 230L473 286" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M650 230L650 286" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M831 230L831 286" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M1010 230L1010 286" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M1010 346L1010 400" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="30" y="30" width="158" height="54" fill="white" stroke="#333"/>
+<text x="109" y="62" text-anchor="middle" fill="#202020" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="15">首頁與留言牆</text>
+<rect x="205" y="30" width="158" height="54" fill="white" stroke="#333"/>
+<text x="284" y="62" text-anchor="middle" fill="#202020" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="15">設施體驗表單</text>
+<rect x="656" y="30" width="170" height="54" fill="white" stroke="#333"/>
+<text x="741" y="62" text-anchor="middle" fill="#202020" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="15">地圖搜尋頁</text>
+<rect x="30" y="135" width="158" height="54" fill="white" stroke="#333"/>
+<text x="109" y="167" text-anchor="middle" fill="#202020" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="15">PHP 留言 API</text>
+<rect x="205" y="135" width="158" height="54" fill="white" stroke="#333"/>
+<text x="284" y="167" text-anchor="middle" fill="#202020" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="15">PHP 回報處理</text>
+<rect x="111" y="286" width="170" height="54" fill="white" stroke="#333"/>
+<text x="196" y="318" text-anchor="middle" fill="#202020" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="15">SQLite reports.db</text>
+<rect x="400" y="286" width="146" height="60" fill="white" stroke="#333"/>
+<text x="473" y="321" text-anchor="middle" fill="#202020" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="15">GeoJSON 設施點位</text>
+<rect x="565" y="286" width="170" height="60" fill="white" stroke="#333"/>
+<text x="650" y="311" text-anchor="middle" fill="#202020" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="15">Mapbox／Google Maps</text>
+<text x="650" y="331" text-anchor="middle" fill="#202020" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="15">地址查詢</text>
+<rect x="754" y="286" width="154" height="60" fill="white" stroke="#333"/>
+<text x="831" y="311" text-anchor="middle" fill="#202020" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="15">瀏覽器</text>
+<text x="831" y="331" text-anchor="middle" fill="#202020" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="15">Geolocation API</text>
+<rect x="927" y="286" width="166" height="60" fill="white" stroke="#333"/>
+<text x="1010" y="321" text-anchor="middle" fill="#202020" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="15">PHP 搜尋紀錄 API</text>
+<rect x="927" y="400" width="166" height="54" fill="white" stroke="#333"/>
+<text x="1010" y="432" text-anchor="middle" fill="#202020" font-family="Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="15">SQLite db.db</text>
 </svg>
-

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="26.0.0">
+ <diagram id="easy-go-architecture" name="Easy Go 系統架構">
+  <mxGraphModel dx="1170" dy="520" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1125" pageHeight="490" math="0" shadow="0" background="#ffffff">
+   <root><mxCell id="0"/><mxCell id="1" parent="0"/>
+    <mxCell id="home" value="首頁與留言牆" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontColor=#202020;fontFamily=Microsoft JhengHei;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="30" y="30" width="158" height="54" as="geometry"/></mxCell>
+    <mxCell id="report" value="設施體驗表單" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontColor=#202020;fontFamily=Microsoft JhengHei;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="205" y="30" width="158" height="54" as="geometry"/></mxCell>
+    <mxCell id="map" value="地圖搜尋頁" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontColor=#202020;fontFamily=Microsoft JhengHei;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="656" y="30" width="170" height="54" as="geometry"/></mxCell>
+    <mxCell id="message" value="PHP 留言 API" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontColor=#202020;fontFamily=Microsoft JhengHei;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="30" y="135" width="158" height="54" as="geometry"/></mxCell>
+    <mxCell id="submit" value="PHP 回報處理" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontColor=#202020;fontFamily=Microsoft JhengHei;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="205" y="135" width="158" height="54" as="geometry"/></mxCell>
+    <mxCell id="reports" value="SQLite reports.db" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontColor=#202020;fontFamily=Microsoft JhengHei;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="111" y="286" width="170" height="54" as="geometry"/></mxCell>
+    <mxCell id="geojson" value="GeoJSON 設施點位" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontColor=#202020;fontFamily=Microsoft JhengHei;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="400" y="286" width="146" height="60" as="geometry"/></mxCell>
+    <mxCell id="geocode" value="Mapbox／Google Maps&lt;br&gt;地址查詢" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontColor=#202020;fontFamily=Microsoft JhengHei;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="565" y="286" width="170" height="60" as="geometry"/></mxCell>
+    <mxCell id="location" value="瀏覽器&lt;br&gt;Geolocation API" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontColor=#202020;fontFamily=Microsoft JhengHei;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="754" y="286" width="154" height="60" as="geometry"/></mxCell>
+    <mxCell id="history" value="PHP 搜尋紀錄 API" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontColor=#202020;fontFamily=Microsoft JhengHei;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="927" y="286" width="166" height="60" as="geometry"/></mxCell>
+    <mxCell id="searchdb" value="SQLite db.db" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;fontColor=#202020;fontFamily=Microsoft JhengHei;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="927" y="400" width="166" height="54" as="geometry"/></mxCell>
+    <mxCell id="hj" value="" style="ellipse;opacity=0;resizable=0;" vertex="1" parent="1"><mxGeometry x="108.5" y="235.5" width="1" height="1" as="geometry"/></mxCell>
+    <mxCell id="rj" value="" style="ellipse;opacity=0;resizable=0;" vertex="1" parent="1"><mxGeometry x="283.5" y="235.5" width="1" height="1" as="geometry"/></mxCell>
+    <mxCell id="dbj" value="" style="ellipse;opacity=0;resizable=0;" vertex="1" parent="1"><mxGeometry x="195.5" y="235.5" width="1" height="1" as="geometry"/></mxCell>
+    <mxCell id="m0" value="" style="ellipse;opacity=0;resizable=0;" vertex="1" parent="1"><mxGeometry x="740.5" y="229.5" width="1" height="1" as="geometry"/></mxCell>
+    <mxCell id="m1" value="" style="ellipse;opacity=0;resizable=0;" vertex="1" parent="1"><mxGeometry x="472.5" y="229.5" width="1" height="1" as="geometry"/></mxCell>
+    <mxCell id="m2" value="" style="ellipse;opacity=0;resizable=0;" vertex="1" parent="1"><mxGeometry x="649.5" y="229.5" width="1" height="1" as="geometry"/></mxCell>
+    <mxCell id="m3" value="" style="ellipse;opacity=0;resizable=0;" vertex="1" parent="1"><mxGeometry x="830.5" y="229.5" width="1" height="1" as="geometry"/></mxCell>
+    <mxCell id="m4" value="" style="ellipse;opacity=0;resizable=0;" vertex="1" parent="1"><mxGeometry x="1009.5" y="229.5" width="1" height="1" as="geometry"/></mxCell>
+    <mxCell id="a" edge="1" parent="1" source="home" target="message" style="noEdgeStyle=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.4;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="b" edge="1" parent="1" source="report" target="submit" style="noEdgeStyle=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.4;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="c" edge="1" parent="1" source="message" target="hj" style="noEdgeStyle=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.4;endArrow=none;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="d" edge="1" parent="1" source="submit" target="rj" style="noEdgeStyle=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.4;endArrow=none;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e" edge="1" parent="1" source="hj" target="dbj" style="noEdgeStyle=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.4;endArrow=none;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="f" edge="1" parent="1" source="dbj" target="rj" style="noEdgeStyle=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.4;endArrow=none;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="g" edge="1" parent="1" source="dbj" target="reports" style="noEdgeStyle=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.4;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="h" edge="1" parent="1" source="map" target="m0" style="noEdgeStyle=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.4;endArrow=none;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="i" edge="1" parent="1" source="m1" target="m2" style="noEdgeStyle=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.4;endArrow=none;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="k" edge="1" parent="1" source="m2" target="m0" style="noEdgeStyle=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.4;endArrow=none;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="l" edge="1" parent="1" source="m0" target="m3" style="noEdgeStyle=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.4;endArrow=none;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="m" edge="1" parent="1" source="m3" target="m4" style="noEdgeStyle=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.4;endArrow=none;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="n" edge="1" parent="1" source="m1" target="geojson" style="noEdgeStyle=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.4;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="o" edge="1" parent="1" source="m2" target="geocode" style="noEdgeStyle=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.4;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="p" edge="1" parent="1" source="m3" target="location" style="noEdgeStyle=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.4;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="q" edge="1" parent="1" source="m4" target="history" style="noEdgeStyle=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.4;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="r" edge="1" parent="1" source="history" target="searchdb" style="noEdgeStyle=1;html=1;rounded=0;strokeColor=#333333;strokeWidth=1.4;endArrow=block;endFill=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+   </root>
+  </mxGraphModel>
+ </diagram>
+</mxfile>
